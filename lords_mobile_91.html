@@ -1,0 +1,2379 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Гардеробная Lords Mobile — Снаряжение, Самоцветы и Астралит (91 предмет)</title>
+  <style>
+    /* Полностью автономные стили в духе официального эмулятора снаряжения Lords Mobile (zhuangbeimoni) */
+    :root {
+      --bg-deep: #040b16;
+      --bg-navy: #081529;
+      --panel-top: rgba(13, 29, 54, 0.96);
+      --panel-bot: rgba(6, 15, 30, 0.98);
+      --sub-bg: rgba(4, 11, 23, 0.9);
+      --gold-light: #fef08a;
+      --gold-main: #f59e0b;
+      --gold-dark: #92400e;
+      --emerald-main: #10b981;
+      --sky-main: #38bdf8;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --border-gold: rgba(245, 158, 11, 0.36);
+      --border-subtle: rgba(148, 163, 184, 0.22);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      color: var(--text-main);
+      background:
+        radial-gradient(circle at 50% 8%, rgba(245, 158, 11, 0.16), transparent 36%),
+        radial-gradient(circle at 12% 55%, rgba(16, 185, 129, 0.12), transparent 44%),
+        radial-gradient(circle at 88% 55%, rgba(56, 189, 248, 0.14), transparent 44%),
+        linear-gradient(180deg, var(--bg-deep) 0%, var(--bg-navy) 52%, var(--bg-deep) 100%);
+      overflow-x: hidden;
+      font-size: 14px;
+      line-height: 1.4;
+    }
+
+    .font-crest {
+      font-family: Georgia, "Times New Roman", serif;
+      letter-spacing: 0.02em;
+    }
+
+    .container {
+      max-width: 1480px;
+      margin: 0 auto;
+      padding: 0 14px;
+    }
+
+    /* Шапка */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(4, 10, 22, 0.96);
+      border-bottom: 1px solid var(--border-gold);
+      backdrop-filter: blur(8px);
+      padding: 10px 0;
+    }
+
+    .topbar-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .brand-logo {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: linear-gradient(180deg, #fde68a 0%, #f59e0b 55%, #b45309 100%);
+      border: 1px solid #fef08a;
+      color: #08101e;
+      font-weight: 900;
+      font-size: 15px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 4px 14px rgba(245, 158, 11, 0.3);
+    }
+
+    .brand-title {
+      margin: 0;
+      font-size: 17px;
+      font-weight: 900;
+      color: #fde68a;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .brand-sub {
+      margin: 1px 0 0;
+      font-size: 11px;
+      color: var(--text-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .toolbar-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* Кнопки и поля ввода */
+    button, select, input {
+      font-family: inherit;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      border-radius: 10px;
+      padding: 6px 11px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.12s ease, filter 0.12s ease, border-color 0.12s ease;
+      text-decoration: none;
+      user-select: none;
+    }
+    .btn:hover:not(:disabled) {
+      transform: translateY(-1px);
+      filter: brightness(1.07);
+    }
+    .btn:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+
+    .btn-gold {
+      background: linear-gradient(180deg, #fde68a 0%, #f59e0b 55%, #b45309 100%);
+      color: #08111f;
+      border: 1px solid #fef08a;
+      font-weight: 800;
+      box-shadow: 0 3px 12px rgba(245, 158, 11, 0.24);
+    }
+
+    .btn-emerald {
+      background: linear-gradient(180deg, #6ee7b7 0%, #10b981 55%, #047857 100%);
+      color: #04130e;
+      border: 1px solid #a7f3d0;
+      font-weight: 800;
+      box-shadow: 0 3px 12px rgba(16, 185, 129, 0.24);
+    }
+
+    .btn-sky {
+      background: linear-gradient(180deg, #7dd3fc 0%, #38bdf8 55%, #0369a1 100%);
+      color: #04101d;
+      border: 1px solid #bae6fd;
+      font-weight: 800;
+      box-shadow: 0 3px 12px rgba(56, 189, 248, 0.24);
+    }
+
+    .btn-dark {
+      background: rgba(11, 24, 46, 0.94);
+      color: #e2e8f0;
+      border: 1px solid var(--border-subtle);
+    }
+    .btn-dark:hover:not(:disabled) {
+      border-color: rgba(251, 191, 36, 0.65);
+      color: #ffffff;
+    }
+
+    .btn-danger {
+      background: rgba(45, 12, 22, 0.9);
+      color: #fda4af;
+      border: 1px solid rgba(244, 63, 94, 0.42);
+    }
+
+    .btn-sm {
+      padding: 4px 8px;
+      font-size: 11px;
+      border-radius: 8px;
+    }
+
+    .lm-select, .lm-input {
+      width: 100%;
+      background: #040c1a;
+      color: #f8fafc;
+      border: 1px solid rgba(148, 163, 184, 0.34);
+      border-radius: 9px;
+      padding: 6px 9px;
+      font-size: 12px;
+      outline: none;
+    }
+    .lm-select:focus, .lm-input:focus {
+      border-color: #fbbf24;
+      box-shadow: 0 0 0 2px rgba(251, 191, 36, 0.2);
+    }
+    .lm-select:disabled, .lm-input:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    /* Карточки и сетка */
+    .main-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 1fr;
+      gap: 16px;
+      padding: 16px 0 28px;
+      align-items: start;
+    }
+
+    @media (max-width: 1060px) {
+      .main-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .col-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      min-width: 0;
+    }
+
+    .panel {
+      background: linear-gradient(180deg, var(--panel-top) 0%, var(--panel-bot) 100%);
+      border: 1px solid var(--border-gold);
+      border-radius: 18px;
+      padding: 14px 16px;
+      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+    }
+
+    .panel-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-bottom: 10px;
+      margin-bottom: 12px;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.2);
+    }
+
+    .panel-title {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 800;
+      color: #fde68a;
+    }
+
+    .subbox {
+      background: var(--sub-bg);
+      border: 1px solid var(--border-subtle);
+      border-radius: 13px;
+      padding: 11px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 800;
+    }
+    .badge-gold {
+      background: rgba(245, 158, 11, 0.2);
+      color: #fde68a;
+      border: 1px solid rgba(251, 191, 36, 0.45);
+    }
+    .badge-sky {
+      background: rgba(2, 132, 199, 0.25);
+      color: #7dd3fc;
+      border: 1px solid rgba(56, 189, 248, 0.45);
+    }
+    .badge-emerald {
+      background: rgba(16, 185, 129, 0.22);
+      color: #6ee7b7;
+      border: 1px solid rgba(52, 211, 153, 0.45);
+    }
+
+    /* Кукла героя (8 слотов) */
+    .doll-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      align-items: center;
+    }
+
+    @media (max-width: 680px) {
+      .doll-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .doll-col {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .lord-center {
+      background: radial-gradient(circle at 50% 35%, rgba(16, 185, 129, 0.16), rgba(4, 11, 23, 0.95) 75%);
+      border: 1px solid rgba(251, 191, 36, 0.34);
+      border-radius: 16px;
+      padding: 12px 10px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .slot-card {
+      background: linear-gradient(180deg, rgba(16, 34, 62, 0.96) 0%, rgba(7, 17, 34, 0.98) 100%);
+      border: 1.5px solid rgba(148, 163, 184, 0.25);
+      border-radius: 14px;
+      padding: 9px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      min-width: 0;
+      transition: border-color 0.14s ease, transform 0.14s ease, box-shadow 0.14s ease;
+    }
+    .slot-card:hover {
+      border-color: rgba(251, 191, 36, 0.65);
+      transform: translateY(-1px);
+    }
+    .slot-card.is-selected {
+      border-color: #fbbf24;
+      box-shadow: 0 0 0 2px rgba(251, 191, 36, 0.28), 0 10px 22px rgba(0, 0, 0, 0.55);
+    }
+    .slot-card.is-drop {
+      border-color: #38bdf8;
+      box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.35);
+    }
+
+    .slot-top-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .slot-label {
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: #fde68a;
+    }
+
+    .tier-pill {
+      padding: 1px 6px;
+      border-radius: 6px;
+      font-size: 10px;
+      font-weight: 900;
+      background: #38bdf8;
+      color: #04101d;
+    }
+
+    .slot-mid-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .item-art {
+      border-radius: 11px;
+      border: 2px solid #f59e0b;
+      background: radial-gradient(circle at 30% 25%, rgba(251, 191, 36, 0.32), #091326 82%);
+      box-shadow: inset 0 0 8px rgba(245, 158, 11, 0.35);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      overflow: hidden;
+    }
+
+    .item-art-empty {
+      border-radius: 11px;
+      border: 1.5px dashed rgba(148, 163, 184, 0.45);
+      background: rgba(4, 11, 22, 0.9);
+      color: #64748b;
+      font-weight: 900;
+      font-size: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .gem-dots {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+    }
+    .gem-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.8);
+      display: inline-block;
+    }
+
+    /* Сетка быстрого выбора предметов в инспекторе (Способ 3) */
+    .quick-items-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(158px, 1fr));
+      gap: 7px;
+      max-height: 215px;
+      overflow-y: auto;
+      padding-right: 3px;
+    }
+
+    .quick-item-btn {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      text-align: left;
+      background: rgba(6, 15, 31, 0.95);
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      border-radius: 10px;
+      padding: 6px 7px;
+      color: #f8fafc;
+      cursor: pointer;
+      min-width: 0;
+      transition: border-color 0.12s ease, background 0.12s ease;
+    }
+    .quick-item-btn:hover {
+      border-color: rgba(251, 191, 36, 0.7);
+      background: rgba(16, 33, 62, 0.98);
+    }
+    .quick-item-btn.is-equipped {
+      border-color: #10b981;
+      background: rgba(6, 40, 32, 0.85);
+      box-shadow: 0 0 0 1px rgba(16, 185, 129, 0.35);
+    }
+
+    /* Гнёзда самоцветов */
+    .sockets-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+    }
+    @media (max-width: 620px) {
+      .sockets-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .socket-box {
+      background: rgba(4, 11, 22, 0.95);
+      border-radius: 11px;
+      padding: 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    /* Сводка родов войск и статов */
+    .troops-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 9px;
+    }
+    @media (max-width: 520px) {
+      .troops-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .troop-metrics {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 5px;
+      text-align: center;
+      margin-top: 6px;
+    }
+    .metric-pill {
+      background: #030914;
+      border: 1px solid rgba(148, 163, 184, 0.16);
+      border-radius: 8px;
+      padding: 5px 4px;
+    }
+
+    .stat-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 5px 0;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.13);
+      font-size: 12px;
+    }
+    .stat-row:last-child {
+      border-bottom: none;
+    }
+
+    /* Таблица Tier 1..15 */
+    .table-wrap {
+      max-height: 290px;
+      overflow: auto;
+      border: 1px solid rgba(148, 163, 184, 0.24);
+      border-radius: 12px;
+    }
+    table.tier-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 11px;
+      text-align: left;
+    }
+    table.tier-table thead th {
+      position: sticky;
+      top: 0;
+      background: #0a1830;
+      color: #cbd5e1;
+      padding: 7px 8px;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.28);
+      z-index: 2;
+    }
+    table.tier-table tbody td {
+      padding: 5px 8px;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.12);
+    }
+
+    /* Модальное окно каталога */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      background: rgba(2, 6, 15, 0.86);
+      backdrop-filter: blur(5px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+    }
+    .modal-backdrop.hidden {
+      display: none;
+    }
+    .modal-box {
+      width: 100%;
+      max-width: 1040px;
+      max-height: 88vh;
+      background: linear-gradient(180deg, #0e203d 0%, #061020 100%);
+      border: 1px solid var(--border-gold);
+      border-radius: 18px;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.75);
+    }
+    .catalog-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(255px, 1fr));
+      gap: 10px;
+      padding: 14px;
+      overflow-y: auto;
+    }
+    .catalog-card {
+      text-align: left;
+      background: rgba(5, 13, 27, 0.95);
+      border: 1px solid rgba(148, 163, 184, 0.24);
+      border-radius: 13px;
+      padding: 10px;
+      color: #f8fafc;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      transition: border-color 0.12s ease, transform 0.12s ease;
+    }
+    .catalog-card:hover {
+      border-color: #fbbf24;
+      transform: translateY(-1px);
+    }
+
+    /* Уведомления (вместо alert) */
+    .toast-stack {
+      position: fixed;
+      bottom: 16px;
+      right: 16px;
+      z-index: 60;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-width: 340px;
+      pointer-events: none;
+    }
+    .toast-item {
+      pointer-events: auto;
+      background: rgba(7, 25, 48, 0.97);
+      color: #e0f2fe;
+      border: 1px solid #38bdf8;
+      border-radius: 12px;
+      padding: 9px 13px;
+      font-size: 12px;
+      font-weight: 700;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.6);
+    }
+
+    .hidden {
+      display: none !important;
+    }
+    .truncate {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .text-gold { color: #fde68a; }
+    .text-amber { color: #fbbf24; }
+    .text-sky { color: #38bdf8; }
+    .text-emerald { color: #34d399; }
+    .text-muted { color: #94a3b8; }
+  </style>
+</head>
+<body>
+  <!-- Стек уведомлений -->
+  <div id="toast-stack" class="toast-stack" aria-live="polite"></div>
+
+  <!-- Верхняя панель -->
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand">
+        <div class="brand-logo font-crest">LM</div>
+        <div style="min-width: 0;">
+          <h1 class="brand-title font-crest">Гардеробная Lords Mobile</h1>
+          <p class="brand-sub">Эмулятор снаряжения (91 предмет) • Закалка Tier 1–15 • Самоцветы • Расчёт астралита</p>
+        </div>
+      </div>
+
+      <div class="toolbar-actions">
+        <div id="preset-tabs" style="display:flex;flex-wrap:wrap;gap:5px;"></div>
+        <button type="button" class="btn btn-gold" onclick="openCatalogModal('all')">
+          📖 Каталог (91)
+        </button>
+        <button type="button" class="btn btn-danger" onclick="resetAllData()">
+          Сброс
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Основной контент -->
+  <div class="container">
+    <main class="main-grid">
+      <!-- Левая колонка: Кукла Лорда (8 слотов) + Настройка выбранного слота + Автонарезка скриншотов -->
+      <div class="col-stack">
+        <!-- Кукла Лорда -->
+        <section class="panel">
+          <div class="panel-head">
+            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+              <h2 class="panel-title font-crest">Кукла Лорда (8 слотов)</h2>
+              <span id="preset-badge" class="badge badge-gold">Солянка / Микс</span>
+            </div>
+            <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+              <span id="equipped-counter" class="badge badge-emerald">Надето: 0/8</span>
+              <span id="header-astral" class="badge badge-sky">Астралит: 0</span>
+            </div>
+          </div>
+
+          <div class="doll-grid">
+            <!-- Левая колонка куклы: Рука 1, Броня, Поножи -->
+            <div id="doll-left" class="doll-col"></div>
+
+            <!-- Центр: Шлем, Силуэт Лорда, Рука 2 -->
+            <div class="doll-col">
+              <div id="doll-top"></div>
+
+              <div class="lord-center">
+                <svg viewBox="0 0 124 136" width="88" height="96" aria-hidden="true">
+                  <defs>
+                    <linearGradient id="lmArmor" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stop-color="#fbbf24" stop-opacity="0.52" />
+                      <stop offset="100%" stop-color="#1e293b" stop-opacity="0.94" />
+                    </linearGradient>
+                    <linearGradient id="lmCape" x1="0" y1="0" x2="1" y2="1">
+                      <stop offset="0%" stop-color="#dc2626" stop-opacity="0.45" />
+                      <stop offset="100%" stop-color="#450a0a" stop-opacity="0.78" />
+                    </linearGradient>
+                  </defs>
+                  <path d="M32 42 L16 124 L108 124 L92 42 Z" fill="url(#lmCape)" stroke="#f59e0b" stroke-width="1.4" stroke-opacity="0.55" />
+                  <path d="M62 9 C48 9 42 18 42 30 L82 30 C82 18 76 9 62 9 Z" fill="url(#lmArmor)" stroke="#fbbf24" stroke-width="2" />
+                  <path d="M62 9 C69 2 80 5 82 14 C73 12 67 13 62 16 Z" fill="#ef4444" />
+                  <rect x="47" y="21" width="30" height="14" rx="5" fill="#061020" stroke="#fbbf24" stroke-width="1.4" />
+                  <line x1="62" y1="21" x2="62" y2="35" stroke="#fbbf24" stroke-width="1.4" />
+                  <path d="M24 44 C24 35 38 35 45 40 L79 40 C86 35 100 35 100 44 L88 85 L36 85 Z" fill="url(#lmArmor)" stroke="#fbbf24" stroke-width="1.8" />
+                  <polygon points="62,46 71,58 62,73 53,58" fill="rgba(251,191,36,0.3)" stroke="#fde68a" stroke-width="1.2" />
+                  <line x1="106" y1="24" x2="106" y2="96" stroke="#bae6fd" stroke-width="2.5" stroke-linecap="round" />
+                  <line x1="98" y1="79" x2="114" y2="79" stroke="#fbbf24" stroke-width="3" stroke-linecap="round" />
+                  <path d="M14 52 L31 52 L31 70 C31 80 22.5 86 22.5 86 C22.5 86 14 80 14 70 Z" fill="rgba(16,185,129,0.35)" stroke="#34d399" stroke-width="1.8" />
+                  <path d="M39 87 L57 87 L53 128 L35 128 Z" fill="url(#lmArmor)" stroke="#94a3b8" stroke-width="1.5" />
+                  <path d="M67 87 L85 87 L89 128 L71 128 Z" fill="url(#lmArmor)" stroke="#94a3b8" stroke-width="1.5" />
+                </svg>
+                <div style="font-size:12px;font-weight:800;color:#fde68a;margin-top:3px;">Лорд • 8 слотов</div>
+                <div style="font-size:10px;color:#94a3b8;margin-top:2px;">Выберите вещь в списке под слотом или кликните слот</div>
+              </div>
+
+              <div id="doll-bottom"></div>
+            </div>
+
+            <!-- Правая колонка куклы: Украшение 1, 2, 3 -->
+            <div id="doll-right" class="doll-col"></div>
+          </div>
+        </section>
+
+        <!-- Настройка выбранного слота (Способы выбора 2 и 3 + Закалка Tier 0..15 + Самоцветы) -->
+        <section class="panel">
+          <div class="panel-head">
+            <div style="min-width:0;">
+              <h2 class="panel-title font-crest">
+                Настройка слота: <span id="inspector-slot-name" style="color:#ffffff;">Шлем</span>
+              </h2>
+              <p id="inspector-slot-sub" style="margin:2px 0 0;font-size:11px;color:#94a3b8;" class="truncate">
+                Выберите предмет, закалку Tier 0–15 и 3 самоцвета
+              </p>
+            </div>
+            <span id="inspector-slot-astral" class="badge badge-sky">Астралит слота: 0</span>
+          </div>
+
+          <div id="inspector-content"></div>
+        </section>
+
+        <!-- Автонарезка иконок из скриншотов кузницы -->
+        <section class="panel">
+          <div class="panel-head" style="margin-bottom:8px;">
+            <div>
+              <h2 class="panel-title font-crest" style="color:#7dd3fc;">Загрузка и автонарезка скриншотов иконок</h2>
+              <p style="margin:2px 0 0;font-size:11px;color:#94a3b8;">
+                Можно вставить скриншот через Ctrl+V в активный слот, перетащить на слот или нарезать пакет скриншотов кузницы
+              </p>
+            </div>
+            <label class="btn btn-gold" style="cursor:pointer;">
+              <span>✂️ Нарезать скриншоты</span>
+              <input type="file" id="batch-files-input" accept="image/*" multiple class="hidden" onchange="onBatchScreenshotsUpload(event)" />
+            </label>
+          </div>
+
+          <div id="batch-crop-area" class="hidden">
+            <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;">
+              <span id="batch-crop-status" style="font-size:12px;font-weight:700;color:#7dd3fc;"></span>
+              <div style="display:flex;gap:6px;">
+                <button type="button" class="btn btn-emerald btn-sm" onclick="applyAllCroppedIcons()">Применить все иконки</button>
+                <button type="button" class="btn btn-dark btn-sm" onclick="clearCroppedBatch()">Скрыть</button>
+              </div>
+            </div>
+            <div id="batch-crop-grid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:8px;max-height:220px;overflow-y:auto;"></div>
+          </div>
+        </section>
+      </div>
+
+      <!-- Правая колонка: Итоговые характеристики / Отчёт по астралиту + Таблица Tier 1..15 -->
+      <div class="col-stack">
+        <section class="panel">
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px;">
+            <button type="button" id="tab-stats-btn" class="btn btn-sky" onclick="switchRightTab('stats')">
+              📊 Итоговые характеристики
+            </button>
+            <button type="button" id="tab-report-btn" class="btn btn-dark" onclick="switchRightTab('report')">
+              📜 Отчёт (Астралит и Камни)
+            </button>
+          </div>
+
+          <!-- Вкладка характеристик -->
+          <div id="view-stats" style="display:flex;flex-direction:column;gap:10px;">
+            <div id="troops-summary-grid" class="troops-grid"></div>
+            <div id="army-summary-box" class="subbox"></div>
+            <div id="misc-summary-box" class="subbox"></div>
+          </div>
+
+          <!-- Вкладка отчёта -->
+          <div id="view-report" class="hidden" style="display:flex;flex-direction:column;gap:10px;">
+            <div class="subbox" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;">
+              <div>
+                <div style="font-size:10px;text-transform:uppercase;letter-spacing:0.05em;color:#94a3b8;font-weight:800;">
+                  Суммарный расход астралита на комплект
+                </div>
+                <div id="report-total-astral" style="font-size:22px;font-weight:900;color:#fde68a;margin-top:2px;">0 ед.</div>
+              </div>
+              <button type="button" class="btn btn-gold" onclick="copyReportToClipboard()">
+                📋 Копировать отчёт
+              </button>
+            </div>
+
+            <div id="report-slots-list" style="display:flex;flex-direction:column;gap:7px;max-height:330px;overflow-y:auto;"></div>
+
+            <div class="subbox">
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px;">
+                <span style="font-size:12px;font-weight:800;color:#7dd3fc;">Текстовый отчёт</span>
+                <button type="button" class="btn btn-dark btn-sm" onclick="copyReportToClipboard()">Копировать</button>
+              </div>
+              <pre id="report-plain-text" style="margin:0;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11px;line-height:1.45;color:#e2e8f0;background:#020711;border:1px solid rgba(148,163,184,0.2);border-radius:10px;padding:9px;max-height:220px;overflow:auto;white-space:pre-wrap;word-break:break-word;"></pre>
+            </div>
+          </div>
+        </section>
+
+        <!-- Таблица закалки Tier 1..15 -->
+        <section class="panel">
+          <div class="panel-head" style="margin-bottom:8px;">
+            <div>
+              <h2 class="panel-title font-crest" style="color:#7dd3fc;">Таблица закалки Tier 1..15</h2>
+              <p style="margin:2px 0 0;font-size:11px;color:#94a3b8;">
+                Итого на Tier 15: +(1/70)*42 (+60% к статам). Астралит по тирам можно редактировать.
+              </p>
+            </div>
+            <button type="button" class="btn btn-dark btn-sm" onclick="resetTierCosts()">Сброс цен Tier</button>
+          </div>
+
+          <div class="table-wrap">
+            <table class="tier-table">
+              <thead>
+                <tr>
+                  <th>Tier</th>
+                  <th>Астралит</th>
+                  <th>Прирост стата</th>
+                  <th>Накоплено (стат / астралит)</th>
+                </tr>
+              </thead>
+              <tbody id="tier-table-body"></tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <!-- Модальное окно каталога снаряжения (Способ выбора 4) -->
+  <div id="catalog-modal" class="modal-backdrop hidden" onclick="if(event.target===this)closeCatalogModal()">
+    <div class="modal-box">
+      <div class="panel-head" style="padding:13px 16px;margin:0;">
+        <div>
+          <h3 class="panel-title font-crest" style="font-size:16px;">Каталог снаряжения Lords Mobile (91 предмет)</h3>
+          <p style="margin:2px 0 0;font-size:11px;color:#94a3b8;">
+            Кликните на любую карточку, чтобы сразу надеть предмет в подходящий слот
+          </p>
+        </div>
+        <button type="button" class="btn btn-dark" onclick="closeCatalogModal()">✕ Закрыть</button>
+      </div>
+
+      <div style="padding:10px 16px;border-bottom:1px solid rgba(148,163,184,0.2);display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
+        <input id="catalog-search" type="text" class="lm-input" style="flex:1;min-width:220px;" placeholder="Поиск: Пехота, Кавалерия, Стрелки, Чемпион, Ур. 60, Осада, Ловушка..." oninput="renderCatalogGrid()" />
+        <div id="catalog-filters" style="display:flex;flex-wrap:wrap;gap:5px;"></div>
+      </div>
+
+      <div id="catalog-grid" class="catalog-grid"></div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      var STORAGE_KEY = 'lm_wardrobe_91_v3';
+      var memoryFallback = null;
+
+      function safeReadStorage(key) {
+        try {
+          if (window.localStorage) {
+            return window.localStorage.getItem(key);
+          }
+        } catch (_err) {
+          // Игнорируем ограничения iframe/localStorage
+        }
+        return memoryFallback;
+      }
+
+      function safeWriteStorage(key, val) {
+        memoryFallback = val;
+        try {
+          if (window.localStorage) {
+            window.localStorage.setItem(key, val);
+          }
+        } catch (_err) {
+          // Игнорируем ограничения iframe/localStorage
+        }
+      }
+
+      function safeClearStorage(key) {
+        memoryFallback = null;
+        try {
+          if (window.localStorage) {
+            window.localStorage.removeItem(key);
+          }
+        } catch (_err) {
+          // Игнорируем
+        }
+      }
+
+      function el(id) {
+        return document.getElementById(id);
+      }
+
+      function esc(v) {
+        return String(v == null ? '' : v)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      function fmt(n) {
+        var x = Number(n);
+        if (!isFinite(x)) return '0';
+        var r = Math.round(x * 1000) / 1000;
+        return r.toFixed(3).replace(/\.?0+$/, '');
+      }
+
+      function showToast(msg) {
+        try {
+          var stack = el('toast-stack');
+          if (!stack) return;
+          var item = document.createElement('div');
+          item.className = 'toast-item';
+          item.textContent = String(msg);
+          stack.appendChild(item);
+          setTimeout(function () {
+            if (item && item.parentNode) item.parentNode.removeChild(item);
+          }, 2600);
+        } catch (_e) {
+          // Игнорируем
+        }
+      }
+
+      // Названия всех характеристик
+      var STAT_LABELS = {
+        inf_atk: 'Пехота: АТК',
+        inf_def: 'Пехота: ЗАЩ',
+        inf_hp: 'Пехота: макс. ОЗ',
+        rng_atk: 'Стрелки: АТК',
+        rng_def: 'Стрелки: ЗАЩ',
+        rng_hp: 'Стрелки: макс. ОЗ',
+        cav_atk: 'Кавалерия: АТК',
+        cav_def: 'Кавалерия: ЗАЩ',
+        cav_hp: 'Кавалерия: макс. ОЗ',
+        siege_atk: 'Осадное орудие: АТК',
+        siege_def: 'Осадное орудие: ЗАЩ',
+        siege_hp: 'Осадное орудие: макс. ОЗ',
+        army_atk: 'Армия: АТК',
+        army_def: 'Армия: ЗАЩ',
+        army_hp: 'Армия: макс. ОЗ',
+        trap_atk: 'Ловушка: АТК',
+        trap_def: 'Ловушка: ЗАЩ',
+        wall_def: 'Стены: бонус к ЗАЩ',
+        research_spd: 'Скорость исследования',
+        build_spd: 'Скорость строительства',
+        train_spd: 'Скорость тренировки',
+        gold_prod: 'Скорость производства золота',
+        wood_prod: 'Скорость производства дерева',
+        stone_prod: 'Скорость производства камня',
+        ore_prod: 'Скорость производства руды',
+        army_load: 'Грузоподъемность армии',
+        upkeep_red: 'Сниженная стоимость содержания',
+        travel_spd: 'Скорость передвижения'
+      };
+
+      // Система самоцветов: 5 редкостей от Обычного до Золотого
+      var GEM_RARITIES = {
+        common: { id: 'common', name: 'Обычный', short: 'Обыч', troopAtk: 1, armyAtk: 0.4, armyHp: 0.6, color: '#cbd5e1', border: '#94a3b8' },
+        uncommon: { id: 'uncommon', name: 'Необычный', short: 'Необ', troopAtk: 3, armyAtk: 0.8, armyHp: 1.2, color: '#34d399', border: '#10b981' },
+        rare: { id: 'rare', name: 'Редкий', short: 'Ред', troopAtk: 6, armyAtk: 2, armyHp: 3, color: '#38bdf8', border: '#0284c7' },
+        epic: { id: 'epic', name: 'Фиолетовый', short: 'Фиол', troopAtk: 12, armyAtk: 5, armyHp: 7.5, color: '#c084fc', border: '#a855f7' },
+        legendary: { id: 'legendary', name: 'Золотой', short: 'Золото', troopAtk: 20, armyAtk: 10, armyHp: 15, color: '#fde68a', border: '#f59e0b' }
+      };
+      var RARITY_KEYS = ['common', 'uncommon', 'rare', 'epic', 'legendary'];
+
+      var GEM_TYPES = [
+        { id: 'inf_atk', name: 'Пехота: АТК', short: 'Пех АТК', kind: 'troop_atk' },
+        { id: 'rng_atk', name: 'Стрелки: АТК', short: 'Стр АТК', kind: 'troop_atk' },
+        { id: 'cav_atk', name: 'Кавалерия: АТК', short: 'Кав АТК', kind: 'troop_atk' },
+        { id: 'siege_atk', name: 'Осадное орудие: АТК', short: 'Осад АТК', kind: 'troop_atk' },
+        { id: 'army_atk', name: 'Армия: АТК', short: 'Арм АТК', kind: 'army_atk' },
+        { id: 'army_hp', name: 'Армия: макс. ОЗ', short: 'Арм ОЗ', kind: 'army_hp' }
+      ];
+
+      function getGemType(typeId) {
+        for (var i = 0; i < GEM_TYPES.length; i++) {
+          if (GEM_TYPES[i].id === typeId) return GEM_TYPES[i];
+        }
+        return null;
+      }
+
+      function getGemBonusValue(gem) {
+        if (!gem || !gem.typeId) return 0;
+        var gt = getGemType(gem.typeId);
+        if (!gt) return 0;
+        var rar = GEM_RARITIES[gem.rarity] || GEM_RARITIES.legendary;
+        if (gt.kind === 'army_hp') return rar.armyHp;
+        if (gt.kind === 'army_atk') return rar.armyAtk;
+        return rar.troopAtk;
+      }
+
+      // Таблица закалки Tier 1..15:
+      // Прирост долей 1/70: Tier 1..3 (+1), Tier 4..6 (+2), Tier 7..9 (+3), Tier 10..15 (+4) -> сумма = 42 (+60%)
+      var TIER_UNITS = [0, 1, 1, 1, 2, 2, 2, 3, 3, 3, 4, 4, 4, 4, 4, 4];
+      var DEFAULT_TIER_ASTRAL = [0, 1, 2, 3, 4, 5, 6, 8, 10, 12, 15, 18, 22, 26, 30, 35];
+
+      function getTierUnitsAccumulated(tier) {
+        var t = Math.max(0, Math.min(15, Math.floor(Number(tier) || 0)));
+        var sum = 0;
+        for (var i = 1; i <= t; i++) sum += TIER_UNITS[i];
+        return sum;
+      }
+
+      function getTemperMultiplier(tier) {
+        return 1 + getTierUnitsAccumulated(tier) / 70;
+      }
+
+      function getTierSingleCost(tier, costsArr) {
+        var t = Math.max(1, Math.min(15, Math.floor(Number(tier) || 1)));
+        if (Array.isArray(costsArr) && typeof costsArr[t] === 'number' && isFinite(costsArr[t]) && costsArr[t] >= 0) {
+          return costsArr[t];
+        }
+        return DEFAULT_TIER_ASTRAL[t];
+      }
+
+      function getTierCumulativeAstral(tier, costsArr) {
+        var t = Math.max(0, Math.min(15, Math.floor(Number(tier) || 0)));
+        var sum = 0;
+        for (var i = 1; i <= t; i++) sum += getTierSingleCost(i, costsArr);
+        return Math.round(sum * 1000) / 1000;
+      }
+
+      // Конфигурация 8 слотов куклы Лорда
+      var SLOTS = [
+        { id: 'head', label: 'Шлем', cat: 'helmet', region: 'top' },
+        { id: 'mainHand', label: 'Рука 1', cat: 'weapon', region: 'left' },
+        { id: 'armour', label: 'Броня', cat: 'armor', region: 'left' },
+        { id: 'legs', label: 'Поножи', cat: 'legs', region: 'left' },
+        { id: 'offHand', label: 'Рука 2', cat: 'offhand', region: 'bottom' },
+        { id: 'acc1', label: 'Украшение 1', cat: 'acc', region: 'right' },
+        { id: 'acc2', label: 'Украшение 2', cat: 'acc', region: 'right' },
+        { id: 'acc3', label: 'Украшение 3', cat: 'acc', region: 'right' }
+      ];
+
+      var CAT_NAMES = {
+        all: 'Все (91)',
+        helmet: 'Шлем',
+        armor: 'Броня',
+        legs: 'Поножи',
+        weapon: 'Рука 1',
+        offhand: 'Рука 2',
+        acc: 'Украшение'
+      };
+
+      // Полная база всех 91 предметов с точными характеристиками +0
+      var ITEMS = [
+        // Рука 1 (16 шт.)
+        { id: 'champ_edge', name: 'Лезвие чемпиона', level: 60, cat: 'weapon', champ: true, art: 'sword', hue: '#f59e0b', stats: { cav_atk: 49, army_atk: 21, army_def: 23.8, research_spd: 21 } },
+        { id: 'champ_blade', name: 'Чемпионский клинок', level: 60, cat: 'weapon', champ: true, art: 'sword', hue: '#ef4444', stats: { inf_atk: 28, rng_atk: 28, army_atk: 21, army_def: 23.8, research_spd: 21 } },
+        { id: 'champ_greatsword', name: 'Двуручник чемпиона', level: 60, cat: 'weapon', champ: true, art: 'axe', hue: '#f97316', stats: { cav_atk: 28, rng_atk: 28, army_atk: 21, army_def: 23.8, research_spd: 21 } },
+        { id: 'aeon_axe', name: 'Топор Эона', level: 60, cat: 'weapon', art: 'axe', hue: '#f59e0b', stats: { cav_atk: 52.5, cav_def: 14, cav_hp: 14 } },
+        { id: 'ephemeral_cane', name: 'Эфемерная трость', level: 60, cat: 'weapon', art: 'sword', hue: '#06b6d4', stats: { inf_atk: 45.5, inf_hp: 14, army_def: 21 } },
+        { id: 'kraken_anchor', name: 'Якорь кракена', level: 55, cat: 'weapon', art: 'axe', hue: '#0ea5e9', stats: { inf_atk: 35, cav_atk: 35, inf_def: 18.2, cav_hp: 18.2 } },
+        { id: 'decadent_sword', name: 'Декадентский Меч', level: 55, cat: 'weapon', art: 'sword', hue: '#facc15', stats: { inf_atk: 35, rng_atk: 35, rng_def: 14, inf_hp: 14 } },
+        { id: 'amber_sovereignty', name: 'Янтарная держава', level: 55, cat: 'weapon', art: 'sword', hue: '#f59e0b', stats: { cav_atk: 35, rng_atk: 35, cav_def: 14, rng_hp: 14 } },
+        { id: 'mechanical_saw', name: 'Механическая пила', level: 50, cat: 'weapon', art: 'axe', hue: '#f97316', stats: { inf_atk: 35, siege_atk: 35, inf_def: 21, siege_def: 35 } },
+        { id: 'dragon_claw', name: 'Коготь Дракона', level: 40, cat: 'weapon', art: 'claw', hue: '#a855f7', stats: { inf_atk: 14, army_hp: 14 } },
+        { id: 'ripper_paw', name: 'Лапа Потрошителя', level: 45, cat: 'weapon', art: 'claw', hue: '#38bdf8', stats: { cav_atk: 28, cav_def: 28, travel_spd: 21 } },
+        { id: 'skull_crusher', name: 'Разбиватель Черепов', level: 60, cat: 'weapon', art: 'axe', hue: '#f97316', stats: { rng_atk: 21, inf_def: 35, army_atk: 28 } },
+        { id: 'devils_horn', name: 'Рог дьявола', level: 55, cat: 'weapon', art: 'axe', hue: '#ef4444', stats: { cav_atk: 42, cav_def: 21, trap_def: 49 } },
+        { id: 'scourge_of_terror', name: 'Бич ужаса', level: 55, cat: 'weapon', art: 'claw', hue: '#a3e635', stats: { inf_atk: 38.5, inf_def: 14, army_load: 28, build_spd: 14 } },
+        { id: 'serpent_pole', name: 'Шест Змея', level: 50, cat: 'weapon', art: 'sword', hue: '#34d399', stats: { rng_atk: 35, rng_hp: 24.5, wood_prod: 70 } },
+        { id: 'frostwing_blade', name: 'Клинок Ледокрыла', level: 60, cat: 'weapon', art: 'sword', hue: '#22d3ee', stats: { inf_atk: 28, cav_atk: 28, rng_atk: 17.5 } },
+
+        // Рука 2 (14 шт.)
+        { id: 'champ_lamp', name: 'Лампа чемпиона', level: 60, cat: 'offhand', champ: true, art: 'lamp', hue: '#eab308', stats: { inf_atk: 42, rng_atk: 49, army_def: 28, train_spd: 14 } },
+        { id: 'champ_light', name: 'Чемпионский светоч', level: 60, cat: 'offhand', champ: true, art: 'shield', hue: '#dc2626', stats: { inf_atk: 49, cav_atk: 42, army_def: 28, train_spd: 14 } },
+        { id: 'champ_katar', name: 'Катар чемпиона', level: 60, cat: 'offhand', champ: true, art: 'claw', hue: '#a855f7', stats: { cav_atk: 49, rng_atk: 42, army_def: 28, train_spd: 14 } },
+        { id: 'venom_blade', name: 'Отравленный клинок', level: 60, cat: 'offhand', art: 'sword', hue: '#22c55e', stats: { inf_atk: 35, rng_atk: 35, rng_def: 14, army_hp: 14 } },
+        { id: 'arctic_net', name: 'Арктическая сеть', level: 45, cat: 'offhand', art: 'shield', hue: '#38bdf8', stats: { cav_atk: 14, rng_atk: 14, cav_def: 7, rng_hp: 7 } },
+        { id: 'destroyer_axe', name: 'Топор Разрушителя', level: 60, cat: 'offhand', art: 'axe', hue: '#ef4444', stats: { inf_atk: 35, cav_atk: 35, cav_hp: 14, army_def: 14 } },
+        { id: 'wrathful_lamp', name: 'Злючая лампа', level: 60, cat: 'offhand', art: 'lamp', hue: '#22d3ee', stats: { inf_atk: 42, inf_def: 14, army_hp: 14 } },
+        { id: 'lunar_boomerang', name: 'Лунный бумеранг', level: 60, cat: 'offhand', art: 'claw', hue: '#14b8a6', stats: { cav_atk: 42, cav_def: 21, cav_hp: 21 } },
+        { id: 'call_of_depths', name: 'Зов глубин', level: 50, cat: 'offhand', art: 'lamp', hue: '#06b6d4', stats: { inf_atk: 21, cav_atk: 21, inf_hp: 14, cav_hp: 14 } },
+        { id: 'pocket_knife', name: 'Складной нож', level: 50, cat: 'offhand', art: 'claw', hue: '#ef4444', stats: { inf_atk: 21, rng_atk: 21, siege_atk: 35, siege_def: 28 } },
+        { id: 'dragon_palm', name: 'Длань Дракона', level: 50, cat: 'offhand', art: 'claw', hue: '#c084fc', stats: { cav_atk: 30.8, army_hp: 28 } },
+        { id: 'eternal_codex', name: 'Вечный Кодекс', level: 60, cat: 'offhand', art: 'shield', hue: '#facc15', stats: { cav_atk: 28, rng_atk: 49, cav_hp: 28 } },
+        { id: 'dark_aegis', name: 'Темная Эгида', level: 50, cat: 'offhand', art: 'shield', hue: '#64748b', stats: { inf_atk: 14, army_atk: 14 } },
+        { id: 'winter_mitts', name: 'Зимние рукавицы', level: 60, cat: 'offhand', art: 'shield', hue: '#38bdf8', stats: { rng_atk: 14, inf_def: 45.5, army_def: 35, army_hp: 35 } },
+
+        // Шлем (13 шт.)
+        { id: 'champ_helm', name: 'Шлем чемпиона', level: 60, cat: 'helmet', champ: true, art: 'helmet', hue: '#f59e0b', stats: { cav_atk: 49, army_atk: 14, army_hp: 49, gold_prod: 105 } },
+        { id: 'champ_visor', name: 'Чемпионское забрало', level: 60, cat: 'helmet', champ: true, art: 'helmet', hue: '#ef4444', stats: { inf_atk: 35, rng_atk: 35, army_atk: 14, army_hp: 28, gold_prod: 105 } },
+        { id: 'champ_armet', name: 'Армет чемпиона', level: 60, cat: 'helmet', champ: true, art: 'helmet', hue: '#eab308', stats: { cav_atk: 35, rng_atk: 35, army_atk: 14, army_hp: 28, gold_prod: 105 } },
+        { id: 'naga_helm', name: 'Шлем Нага', level: 60, cat: 'helmet', art: 'helmet', hue: '#16a34a', stats: { inf_atk: 42, rng_atk: 42, inf_hp: 21, army_def: 35 } },
+        { id: 'orc_mask', name: 'Маска орка', level: 50, cat: 'helmet', art: 'helmet', hue: '#0284c7', stats: { cav_atk: 18.2, rng_atk: 18.2, rng_def: 9.8, cav_hp: 11.2 } },
+        { id: 'devourer_helm', name: 'Шлем Пожирателя', level: 50, cat: 'helmet', art: 'helmet', hue: '#94a3b8', stats: { inf_atk: 18.2, cav_atk: 18.2, cav_def: 14, inf_hp: 7 } },
+        { id: 'dark_hood', name: 'Тёмный капюшон', level: 45, cat: 'helmet', art: 'helmet', hue: '#64748b', stats: { cav_atk: 9.8, cav_hp: 14, army_hp: 4.2 } },
+        { id: 'indulgent_visage', name: 'Снисходительный Лик', level: 40, cat: 'helmet', art: 'helmet', hue: '#2dd4bf', stats: { inf_atk: 14, rng_atk: 14 } },
+        { id: 'queen_bee_helm', name: 'Шлем Королевы Пчел', level: 60, cat: 'helmet', art: 'helmet', hue: '#14b8a6', stats: { cav_atk: 42, rng_atk: 42, army_hp: 28 } },
+        { id: 'beast_helm', name: 'Шлем Зверя', level: 60, cat: 'helmet', art: 'helmet', hue: '#eab308', stats: { inf_atk: 42, cav_atk: 35, army_hp: 21, travel_spd: 49 } },
+        { id: 'ancient_hat', name: 'Древняя Шляпа', level: 55, cat: 'helmet', art: 'helmet', hue: '#6366f1', stats: { rng_atk: 39.2, rng_def: 35, army_def: 21 } },
+        { id: 'shade_helm', name: 'Шлем Тени', level: 50, cat: 'helmet', art: 'helmet', hue: '#a855f7', stats: { inf_atk: 14, trap_atk: 42, trap_def: 42, wall_def: 21 } },
+        { id: 'serpent_bone_crown', name: 'Корона из кости Змея', level: 60, cat: 'helmet', art: 'helmet', hue: '#10b981', stats: { rng_atk: 45.5, rng_def: 28, army_hp: 17.5, research_spd: 14 } },
+
+        // Броня (14 шт.)
+        { id: 'champ_armor', name: 'Броня чемпиона', level: 60, cat: 'armor', champ: true, art: 'armor', hue: '#f97316', stats: { rng_atk: 56, army_def: 59.5, army_hp: 35, upkeep_red: 72.8 } },
+        { id: 'champ_mail', name: 'Чемпионская кольчуга', level: 60, cat: 'armor', champ: true, art: 'armor', hue: '#dc2626', stats: { inf_atk: 42, army_atk: 14, army_def: 49, army_hp: 21, upkeep_red: 72.8 } },
+        { id: 'champ_cuirass', name: 'Кираса чемпиона', level: 60, cat: 'armor', champ: true, art: 'armor', hue: '#fbbf24', stats: { cav_atk: 42, army_atk: 14, army_def: 49, army_hp: 21, upkeep_red: 72.8 } },
+        { id: 'bone_armor', name: 'Костяная броня', level: 45, cat: 'armor', art: 'armor', hue: '#cbd5e1', stats: { inf_atk: 14, cav_atk: 14, inf_def: 9.8, cav_hp: 8.4 } },
+        { id: 'copper_breastplate', name: 'Медный нагрудник', level: 45, cat: 'armor', art: 'armor', hue: '#d97706', stats: { cav_atk: 12.6, cav_def: 9.8, cav_hp: 15.4 } },
+        { id: 'frightening_coat', name: 'Пугающее пальто', level: 45, cat: 'armor', art: 'armor', hue: '#2563eb', stats: { inf_atk: 15.4, inf_def: 14, inf_hp: 11.2 } },
+        { id: 'dread_chestplate', name: 'Жуткий нагрудник', level: 60, cat: 'armor', art: 'armor', hue: '#e11d48', stats: { rng_atk: 49, rng_hp: 21, army_def: 28 } },
+        { id: 'hedonistic_cuirass', name: 'Гедоническая Кираса', level: 55, cat: 'armor', art: 'armor', hue: '#fde047', stats: { inf_atk: 35, rng_atk: 35, inf_hp: 42 } },
+        { id: 'bee_slayer_armor', name: 'Броня убийцы пчел', level: 55, cat: 'armor', art: 'armor', hue: '#10b981', stats: { cav_atk: 35, rng_atk: 35, army_def: 14 } },
+        { id: 'fireproof_armor', name: 'Огнеупорная броня', level: 60, cat: 'armor', art: 'armor', hue: '#ea580c', stats: { inf_atk: 28, cav_atk: 42, siege_atk: 42, army_hp: 21 } },
+        { id: 'predator_pauldron', name: 'Наплечье Хищника', level: 50, cat: 'armor', art: 'armor', hue: '#d97706', stats: { cav_atk: 14, cav_hp: 28, army_def: 21, travel_spd: 35 } },
+        { id: 'deadly_mantle', name: 'Смертоносная Мантия', level: 50, cat: 'armor', art: 'armor', hue: '#7e22ce', stats: { rng_atk: 28, trap_atk: 21, army_def: 21 } },
+        { id: 'shield_of_terror', name: 'Щит ужаса', level: 60, cat: 'armor', art: 'armor', hue: '#84cc16', stats: { inf_atk: 49, inf_hp: 35, army_hp: 21, research_spd: 11.2 } },
+        { id: 'winter_parka', name: 'Зимняя куртка', level: 50, cat: 'armor', art: 'armor', hue: '#0284c7', stats: { inf_atk: 17.5, cav_def: 35, army_hp: 21 } },
+
+        // Поножи (16 шт.)
+        { id: 'champ_strides', name: 'Шаги чемпиона', level: 60, cat: 'legs', champ: true, art: 'legs', hue: '#ef4444', stats: { inf_atk: 56, army_atk: 14, army_hp: 30.8, travel_spd: 70 } },
+        { id: 'champ_greaves', name: 'Чемпионские поножи', level: 60, cat: 'legs', champ: true, art: 'legs', hue: '#f59e0b', stats: { cav_atk: 56, army_atk: 14, army_hp: 30.8, travel_spd: 70 } },
+        { id: 'champ_boots', name: 'Ботинки чемпиона', level: 60, cat: 'legs', champ: true, art: 'legs', hue: '#eab308', stats: { rng_atk: 56, army_atk: 14, army_hp: 30.8, travel_spd: 70 } },
+        { id: 'desert_greaves', name: 'Пустынные поножи', level: 45, cat: 'legs', art: 'legs', hue: '#eab308', stats: { inf_atk: 14, rng_atk: 14, rng_def: 9.8, inf_hp: 4.2 } },
+        { id: 'blizzard_greaves', name: 'Поножи метели', level: 60, cat: 'legs', art: 'legs', hue: '#38bdf8', stats: { cav_atk: 42, rng_atk: 42, army_def: 14, army_hp: 16.8 } },
+        { id: 'grim_belt', name: 'Жуткий пояс', level: 50, cat: 'legs', art: 'legs', hue: '#e11d48', stats: { cav_atk: 22.4, cav_hp: 16.8, army_def: 16.8 } },
+        { id: 'swift_boots', name: 'Сапоги быстрых ног', level: 50, cat: 'legs', art: 'legs', hue: '#0284c7', stats: { inf_atk: 22.4, inf_def: 16.8, inf_hp: 11.2 } },
+        { id: 'stealth_stride', name: 'Тайная поступь', level: 50, cat: 'legs', art: 'legs', hue: '#f97316', stats: { rng_atk: 22.4, rng_def: 28, army_hp: 11.2 } },
+        { id: 'storm_tassets', name: 'Штормовые тассеты', level: 60, cat: 'legs', art: 'legs', hue: '#38bdf8', stats: { inf_atk: 42, cav_atk: 42, army_def: 28, army_hp: 14 } },
+        { id: 'honeycomb_greaves', name: 'Сотовые поножи', level: 40, cat: 'legs', art: 'legs', hue: '#facc15', stats: { cav_atk: 16.8, rng_atk: 16.8, rng_def: 7 } },
+        { id: 'rattle_boots', name: 'Сапоги скрежета', level: 40, cat: 'legs', art: 'legs', hue: '#f59e0b', stats: { inf_atk: 14, siege_atk: 21, inf_def: 14, siege_hp: 21 } },
+        { id: 'dragon_boots', name: 'Сапоги Дракона', level: 60, cat: 'legs', art: 'legs', hue: '#a855f7', stats: { inf_atk: 28, rng_atk: 42, army_hp: 21 } },
+        { id: 'untamed_greaves', name: 'Неукротимые Поножи', level: 55, cat: 'legs', art: 'legs', hue: '#ca8a04', stats: { cav_atk: 28, cav_def: 21, army_hp: 21, travel_spd: 42 } },
+        { id: 'void_walkers', name: 'Ходунки Пустоты', level: 45, cat: 'legs', art: 'legs', hue: '#94a3b8', stats: { rng_atk: 21, rng_def: 14, army_def: 21 } },
+        { id: 'trickster_greaves', name: 'Поножи Обманщика', level: 55, cat: 'legs', art: 'legs', hue: '#ef4444', stats: { rng_atk: 7, rng_def: 21, army_atk: 16.8 } },
+        { id: 'gargantua_belt', name: 'Пояс Гаргантюа', level: 60, cat: 'legs', art: 'legs', hue: '#f59e0b', stats: { cav_atk: 52.5, cav_hp: 38.5, army_def: 21, stone_prod: 70 } },
+
+        // Украшение (18 шт.)
+        { id: 'champ_faith', name: 'Вера чемпиона', level: 60, cat: 'acc', champ: true, art: 'acc', hue: '#f43f5e', stats: { inf_atk: 21, cav_atk: 21, army_atk: 14, army_hp: 35 } },
+        { id: 'champ_valor', name: 'Чемпионская доблесть', level: 60, cat: 'acc', champ: true, art: 'acc', hue: '#f59e0b', stats: { cav_atk: 21, rng_atk: 21, army_atk: 14, army_hp: 35 } },
+        { id: 'champ_grace', name: 'Благодать чемпиона', level: 60, cat: 'acc', champ: true, art: 'acc', hue: '#ef4444', stats: { inf_atk: 21, rng_atk: 21, army_atk: 14, army_hp: 35 } },
+        { id: 'spiral_bracers', name: 'Спиральные наручи', level: 50, cat: 'acc', art: 'acc', hue: '#84cc16', stats: { inf_atk: 18.2, rng_atk: 18.2, inf_def: 14, rng_hp: 11.2 } },
+        { id: 'polar_ring', name: 'Полярное кольцо', level: 60, cat: 'acc', art: 'acc', hue: '#0ea5e9', stats: { cav_atk: 35, rng_atk: 35, cav_hp: 21, rng_hp: 21 } },
+        { id: 'book_of_dead', name: 'Книга мертвых', level: 60, cat: 'acc', art: 'acc', hue: '#a855f7', stats: { inf_atk: 35, cav_atk: 35, cav_def: 28, inf_hp: 21 } },
+        { id: 'brawler_resolve', name: 'Решимость буяна', level: 60, cat: 'acc', art: 'acc', hue: '#ec4899', stats: { cav_atk: 35, cav_def: 10.5, cav_hp: 14 } },
+        { id: 'sea_anemone', name: 'Морская анемона', level: 40, cat: 'acc', art: 'acc', hue: '#3b82f6', stats: { inf_atk: 11.2, cav_atk: 11.2 } },
+        { id: 'divine_chalice', name: 'Божественный Кубок', level: 60, cat: 'acc', art: 'acc', hue: '#eab308', stats: { inf_atk: 35, rng_atk: 35, inf_hp: 21, rng_hp: 21 } },
+        { id: 'secret_totem', name: 'Тайный тотем', level: 45, cat: 'acc', art: 'acc', hue: '#fbbf24', stats: { inf_atk: 9.8, siege_atk: 21, inf_hp: 21, army_def: 9.8 } },
+        { id: 'dragon_eye', name: 'Око Дракона', level: 55, cat: 'acc', art: 'acc', hue: '#9333ea', stats: { cav_atk: 14, rng_atk: 14, army_hp: 14 } },
+        { id: 'bone_beads', name: 'Костяные Бусы', level: 40, cat: 'acc', art: 'acc', hue: '#14b8a6', stats: { cav_atk: 11.2, trap_atk: 21, trap_def: 21, travel_spd: 11.2 } },
+        { id: 'burning_scroll', name: 'Горящий Свиток', level: 55, cat: 'acc', art: 'acc', hue: '#f59e0b', stats: { army_atk: 12.6, army_hp: 12.6, wood_prod: 49 } },
+        { id: 'blight_ring', name: 'Кольцо Порчи', level: 60, cat: 'acc', art: 'acc', hue: '#dc2626', stats: { rng_atk: 19.6, army_def: 21, army_hp: 21, wall_def: 35 } },
+        { id: 'drum_of_fear', name: 'Барабан страха', level: 50, cat: 'acc', art: 'acc', hue: '#d97706', stats: { cav_atk: 22.4, siege_atk: 14, cav_hp: 7.7, gold_prod: 49 } },
+        { id: 'vial_of_terror', name: 'Флакон ужаса', level: 50, cat: 'acc', art: 'acc', hue: '#65a30d', stats: { inf_atk: 22.4, inf_hp: 7, army_def: 11.2, ore_prod: 49 } },
+        { id: 'serpent_seal', name: 'Печать Змея', level: 55, cat: 'acc', art: 'acc', hue: '#059669', stats: { rng_atk: 22.4, siege_atk: 21, army_hp: 11.2, stone_prod: 49 } },
+        { id: 'frostwing_breath', name: 'Дыхание Ледокрыла', level: 55, cat: 'acc', art: 'acc', hue: '#06b6d4', stats: { inf_atk: 11.2, cav_atk: 11.2, gold_prod: 70 } }
+      ];
+
+      function findItem(id) {
+        if (!id) return null;
+        for (var i = 0; i < ITEMS.length; i++) {
+          if (ITEMS[i].id === id) return ITEMS[i];
+        }
+        return null;
+      }
+
+      // Генерация иконки предмета (либо загруженный скриншот, либо тематическая векторная иконка)
+      function renderItemIcon(item, pxSize) {
+        var sz = pxSize || 44;
+        if (!item) {
+          return '<div class="item-art-empty" style="width:' + sz + 'px;height:' + sz + 'px;">+</div>';
+        }
+        var customUrl = state.customIcons[item.id];
+        if (customUrl) {
+          return '<div class="item-art" style="width:' + sz + 'px;height:' + sz + 'px;"><img src="' + esc(customUrl) + '" alt="' + esc(item.name) + '" style="width:100%;height:100%;object-fit:cover;" /></div>';
+        }
+        var c = esc(item.hue || '#f59e0b');
+        var shape = '';
+        if (item.art === 'sword') {
+          shape = '<polygon points="48,12 52,18 26,44 20,38" fill="' + c + '" stroke="#fef3c7" stroke-width="1.8"/><line x1="16" y1="34" x2="30" y2="48" stroke="#fde047" stroke-width="3.5" stroke-linecap="round"/><line x1="14" y1="50" x2="21" y2="43" stroke="#e2e8f0" stroke-width="3.5" stroke-linecap="round"/>';
+        } else if (item.art === 'axe') {
+          shape = '<line x1="18" y1="48" x2="44" y2="20" stroke="#e2e8f0" stroke-width="3.5" stroke-linecap="round"/><path d="M30 16 C42 12 50 22 46 34 C38 30 33 25 30 16 Z" fill="' + c + '" stroke="#fef3c7" stroke-width="1.8"/>';
+        } else if (item.art === 'claw') {
+          shape = '<path d="M18 42 C18 22 36 14 48 24 C38 24 31 31 31 44 Z" fill="' + c + '" stroke="#fef3c7" stroke-width="1.8"/><circle cx="24" cy="39" r="5" fill="#fde047"/>';
+        } else if (item.art === 'lamp') {
+          shape = '<path d="M24 20 L40 20 L44 38 L20 38 Z" fill="' + c + '" stroke="#fef3c7" stroke-width="1.8"/><circle cx="32" cy="29" r="5" fill="#fef9c3"/><path d="M26 20 C26 14 38 14 38 20" fill="none" stroke="#fde047" stroke-width="2"/><line x1="22" y1="44" x2="42" y2="44" stroke="#fde047" stroke-width="3" stroke-linecap="round"/>';
+        } else if (item.art === 'shield') {
+          shape = '<path d="M18 16 L46 16 L43 38 L32 50 L21 38 Z" fill="' + c + '" stroke="#fef3c7" stroke-width="2"/><polygon points="32,22 37,31 32,40 27,31" fill="#fef08a"/>';
+        } else if (item.art === 'helmet') {
+          shape = '<path d="M18 36 C18 18 25 13 32 13 C39 13 46 18 46 36 L42 46 L22 46 Z" fill="' + c + '" stroke="#fef3c7" stroke-width="2"/><path d="M24 29 L40 29 L38 38 L26 38 Z" fill="#091326"/><line x1="32" y1="29" x2="32" y2="38" stroke="#fde047" stroke-width="1.8"/>';
+        } else if (item.art === 'armor') {
+          shape = '<path d="M16 22 L25 15 L32 21 L39 15 L48 22 L44 47 L20 47 Z" fill="' + c + '" stroke="#fef3c7" stroke-width="2"/><polygon points="32,25 37,33 32,41 27,33" fill="#fef08a"/>';
+        } else if (item.art === 'legs') {
+          shape = '<path d="M20 15 L32 15 L32 34 L47 38 L47 48 L20 48 Z" fill="' + c + '" stroke="#fef3c7" stroke-width="2"/><line x1="23" y1="24" x2="30" y2="24" stroke="#fef08a" stroke-width="2"/>';
+        } else {
+          shape = '<circle cx="32" cy="34" r="13" fill="none" stroke="' + c + '" stroke-width="5"/><polygon points="32,13 38,21 32,29 26,21" fill="#fde047" stroke="#ffffff" stroke-width="1.2"/>';
+        }
+        return '<div class="item-art" style="width:' + sz + 'px;height:' + sz + 'px;"><svg viewBox="0 0 64 64" width="100%" height="100%">' + shape + '</svg></div>';
+      }
+
+      // Состояние приложения и пресеты
+      function makeSlot(itemId, temper, gems) {
+        var gArr = [null, null, null];
+        if (Array.isArray(gems)) {
+          for (var i = 0; i < 3; i++) {
+            if (gems[i] && gems[i].typeId && getGemType(gems[i].typeId)) {
+              var r = gems[i].rarity && GEM_RARITIES[gems[i].rarity] ? gems[i].rarity : 'legendary';
+              gArr[i] = { typeId: gems[i].typeId, rarity: r };
+            }
+          }
+        }
+        return {
+          itemId: itemId && findItem(itemId) ? itemId : null,
+          temper: Math.max(0, Math.min(15, Math.floor(Number(temper) || 0))),
+          gems: gArr
+        };
+      }
+
+      function createDefaultState() {
+        return {
+          activePreset: 'mix',
+          selectedSlot: 'head',
+          rightTab: 'stats',
+          catalogCat: 'all',
+          tierCosts: DEFAULT_TIER_ASTRAL.slice(),
+          customIcons: {},
+          presets: {
+            mix: {
+              id: 'mix',
+              label: 'Солянка / Микс',
+              slots: {
+                head: makeSlot('naga_helm', 10, [{ typeId: 'inf_atk', rarity: 'legendary' }, { typeId: 'army_atk', rarity: 'legendary' }, { typeId: 'army_hp', rarity: 'legendary' }]),
+                mainHand: makeSlot('champ_blade', 12, [{ typeId: 'inf_atk', rarity: 'legendary' }, { typeId: 'rng_atk', rarity: 'epic' }, { typeId: 'army_hp', rarity: 'legendary' }]),
+                armour: makeSlot('champ_mail', 10, [{ typeId: 'inf_atk', rarity: 'epic' }, { typeId: 'army_atk', rarity: 'legendary' }, { typeId: 'army_hp', rarity: 'epic' }]),
+                legs: makeSlot('storm_tassets', 8, [{ typeId: 'inf_atk', rarity: 'legendary' }, { typeId: 'cav_atk', rarity: 'legendary' }, { typeId: 'army_hp', rarity: 'legendary' }]),
+                offHand: makeSlot('venom_blade', 7, [{ typeId: 'inf_atk', rarity: 'legendary' }, { typeId: 'rng_atk', rarity: 'epic' }, { typeId: 'army_atk', rarity: 'rare' }]),
+                acc1: makeSlot('champ_faith', 10, [{ typeId: 'inf_atk', rarity: 'legendary' }, { typeId: 'army_atk', rarity: 'legendary' }, { typeId: 'army_hp', rarity: 'legendary' }]),
+                acc2: makeSlot('book_of_dead', 8, [{ typeId: 'inf_atk', rarity: 'legendary' }, { typeId: 'cav_atk', rarity: 'legendary' }, { typeId: 'army_hp', rarity: 'epic' }]),
+                acc3: makeSlot('divine_chalice', 10, [{ typeId: 'inf_atk', rarity: 'legendary' }, { typeId: 'rng_atk', rarity: 'legendary' }, { typeId: 'army_hp', rarity: 'legendary' }])
+              }
+            },
+            inf: {
+              id: 'inf',
+              label: 'Пехота',
+              slots: {
+                head: makeSlot('naga_helm', 12, [{ typeId: 'inf_atk', rarity: 'legendary' }, { typeId: 'army_atk', rarity: 'legendary' }, { typeId: 'army_hp', rarity: 'legendary' }]),
+                mainHand: makeSlot('ephemeral_cane', 12, [{ typeId: 'inf_atk', rarity: 'legendary' }, { typeId: 'army_atk', rarity: 'legendary' }, { typeId: 'army_hp', rarity: 'legendary' }]),
+                armour: makeSlot('champ_mail', 12, [{ typeId: 'inf_atk', rarity: 'legendary' }, { typeId: 'army_atk', rarity: 'legendary' }, { typeId: 'army_hp', rarity: 'legendary' }]),
+                legs: makeSlot('champ_strides', 12, [{ typeId: 'inf_atk', rarity: 'legendary' }, { typeId: 'army_atk', rarity: 'legendary' }, { typeId: 'army_hp', rarity: 'legendary' }]),
+                offHand: makeSlot('champ_light', 10, [{ typeId: 'inf_atk', rarity: 'legendary' }, { typeId: 'army_atk', rarity: 'epic' }, { typeId: 'army_hp', rarity: 'legendary' }]),
+                acc1: makeSlot('book_of_dead', 10, [{ typeId: 'inf_atk', rarity: 'legendary' }, { typeId: 'army_atk', rarity: 'legendary' }, { typeId: 'army_hp', rarity: 'legendary' }]),
+                acc2: makeSlot('champ_faith', 10, [{ typeId: 'inf_atk', rarity: 'legendary' }, { typeId: 'army_atk', rarity: 'legendary' }, { typeId: 'army_hp', rarity: 'legendary' }]),
+                acc3: makeSlot('divine_chalice', 10, [{ typeId: 'inf_atk', rarity: 'legendary' }, { typeId: 'army_atk', rarity: 'legendary' }, { typeId: 'army_hp', rarity: 'legendary' }])
+              }
+            },
+            rng: {
+              id: 'rng',
+              label: 'Стрелки',
+              slots: {
+                head: makeSlot('champ_visor', 12, [{ typeId: 'rng_atk', rarity: 'legendary' }, { typeId: 'army_atk', rarity: 'legendary' }, { typeId: 'army_hp', rarity: 'legendary' }]),
+                mainHand: makeSlot('champ_blade', 12, [{ typeId: 'rng_atk', rarity: 'legendary' }, { typeId: 'army_atk', rarity: 'legendary' }, { typeId: 'army_hp', rarity: 'legendary' }]),
+                armour: makeSlot('champ_armor', 12, [{ typeId: 'rng_atk', rarity: 'legendary' }, { typeId: 'army_atk', rarity: 'legendary' }, { typeId: 'army_hp', rarity: 'legendary' }]),
+                legs: makeSlot('champ_boots', 12, [{ typeId: 'rng_atk', rarity: 'legendary' }, { typeId: 'army_atk', rarity: 'legendary' }, { typeId: 'army_hp', rarity: 'legendary' }]),
+                offHand: makeSlot('champ_lamp', 10, [{ typeId: 'rng_atk', rarity: 'legendary' }, { typeId: 'army_atk', rarity: 'legendary' }, { typeId: 'army_hp', rarity: 'legendary' }]),
+                acc1: makeSlot('champ_valor', 10, [{ typeId: 'rng_atk', rarity: 'legendary' }, { typeId: 'army_atk', rarity: 'legendary' }, { typeId: 'army_hp', rarity: 'legendary' }]),
+                acc2: makeSlot('polar_ring', 10, [{ typeId: 'rng_atk', rarity: 'legendary' }, { typeId: 'army_atk', rarity: 'legendary' }, { typeId: 'army_hp', rarity: 'legendary' }]),
+                acc3: makeSlot('divine_chalice', 10, [{ typeId: 'rng_atk', rarity: 'legendary' }, { typeId: 'army_atk', rarity: 'legendary' }, { typeId: 'army_hp', rarity: 'legendary' }])
+              }
+            },
+            cav: {
+              id: 'cav',
+              label: 'Кавалерия',
+              slots: {
+                head: makeSlot('champ_helm', 12, [{ typeId: 'cav_atk', rarity: 'legendary' }, { typeId: 'army_atk', rarity: 'legendary' }, { typeId: 'army_hp', rarity: 'legendary' }]),
+                mainHand: makeSlot('aeon_axe', 12, [{ typeId: 'cav_atk', rarity: 'legendary' }, { typeId: 'army_atk', rarity: 'legendary' }, { typeId: 'army_hp', rarity: 'legendary' }]),
+                armour: makeSlot('champ_cuirass', 12, [{ typeId: 'cav_atk', rarity: 'legendary' }, { typeId: 'army_atk', rarity: 'legendary' }, { typeId: 'army_hp', rarity: 'legendary' }]),
+                legs: makeSlot('champ_greaves', 12, [{ typeId: 'cav_atk', rarity: 'legendary' }, { typeId: 'army_atk', rarity: 'legendary' }, { typeId: 'army_hp', rarity: 'legendary' }]),
+                offHand: makeSlot('lunar_boomerang', 10, [{ typeId: 'cav_atk', rarity: 'legendary' }, { typeId: 'army_atk', rarity: 'legendary' }, { typeId: 'army_hp', rarity: 'legendary' }]),
+                acc1: makeSlot('brawler_resolve', 10, [{ typeId: 'cav_atk', rarity: 'legendary' }, { typeId: 'army_atk', rarity: 'legendary' }, { typeId: 'army_hp', rarity: 'legendary' }]),
+                acc2: makeSlot('polar_ring', 10, [{ typeId: 'cav_atk', rarity: 'legendary' }, { typeId: 'army_atk', rarity: 'legendary' }, { typeId: 'army_hp', rarity: 'legendary' }]),
+                acc3: makeSlot('champ_faith', 10, [{ typeId: 'cav_atk', rarity: 'legendary' }, { typeId: 'army_atk', rarity: 'legendary' }, { typeId: 'army_hp', rarity: 'legendary' }])
+              }
+            },
+            siege: {
+              id: 'siege',
+              label: 'Осада',
+              slots: {
+                head: makeSlot('champ_visor', 10, [{ typeId: 'siege_atk', rarity: 'legendary' }, { typeId: 'army_atk', rarity: 'legendary' }, { typeId: 'army_hp', rarity: 'legendary' }]),
+                mainHand: makeSlot('mechanical_saw', 10, [{ typeId: 'siege_atk', rarity: 'legendary' }, { typeId: 'inf_atk', rarity: 'legendary' }, { typeId: 'army_hp', rarity: 'legendary' }]),
+                armour: makeSlot('fireproof_armor', 10, [{ typeId: 'siege_atk', rarity: 'legendary' }, { typeId: 'army_atk', rarity: 'legendary' }, { typeId: 'army_hp', rarity: 'legendary' }]),
+                legs: makeSlot('rattle_boots', 8, [{ typeId: 'siege_atk', rarity: 'legendary' }, { typeId: 'army_atk', rarity: 'epic' }, { typeId: 'army_hp', rarity: 'legendary' }]),
+                offHand: makeSlot('pocket_knife', 8, [{ typeId: 'siege_atk', rarity: 'legendary' }, { typeId: 'army_atk', rarity: 'epic' }, { typeId: 'army_hp', rarity: 'legendary' }]),
+                acc1: makeSlot('secret_totem', 8, [{ typeId: 'siege_atk', rarity: 'legendary' }, { typeId: 'army_atk', rarity: 'legendary' }, { typeId: 'army_hp', rarity: 'legendary' }]),
+                acc2: makeSlot('champ_faith', 8, [{ typeId: 'siege_atk', rarity: 'legendary' }, { typeId: 'army_atk', rarity: 'legendary' }, { typeId: 'army_hp', rarity: 'legendary' }]),
+                acc3: makeSlot('divine_chalice', 8, [{ typeId: 'siege_atk', rarity: 'legendary' }, { typeId: 'army_atk', rarity: 'legendary' }, { typeId: 'army_hp', rarity: 'legendary' }])
+              }
+            }
+          }
+        };
+      }
+
+      function validateAndLoadState() {
+        var base = createDefaultState();
+        try {
+          var rawStr = safeReadStorage(STORAGE_KEY);
+          if (!rawStr) return base;
+          var parsed = JSON.parse(rawStr);
+          if (!parsed || typeof parsed !== 'object') return base;
+
+          if (base.presets[parsed.activePreset]) base.activePreset = parsed.activePreset;
+          if (SLOTS.some(function (s) { return s.id === parsed.selectedSlot; })) base.selectedSlot = parsed.selectedSlot;
+          if (parsed.rightTab === 'stats' || parsed.rightTab === 'report') base.rightTab = parsed.rightTab;
+          if (CAT_NAMES[parsed.catalogCat]) base.catalogCat = parsed.catalogCat;
+
+          if (Array.isArray(parsed.tierCosts)) {
+            for (var t = 1; t <= 15; t++) {
+              var num = Number(parsed.tierCosts[t]);
+              if (isFinite(num) && num >= 0) {
+                base.tierCosts[t] = Math.round(num * 1000) / 1000;
+              }
+            }
+          }
+
+          if (parsed.customIcons && typeof parsed.customIcons === 'object') {
+            Object.keys(parsed.customIcons).forEach(function (k) {
+              var u = parsed.customIcons[k];
+              if (typeof u === 'string' && u.indexOf('data:image/') === 0) {
+                base.customIcons[k] = u;
+              }
+            });
+          }
+
+          if (parsed.presets && typeof parsed.presets === 'object') {
+            Object.keys(base.presets).forEach(function (pk) {
+              var pItem = parsed.presets[pk];
+              if (pItem && pItem.slots && typeof pItem.slots === 'object') {
+                SLOTS.forEach(function (sl) {
+                  var sItem = pItem.slots[sl.id];
+                  if (sItem && typeof sItem === 'object') {
+                    base.presets[pk].slots[sl.id] = makeSlot(sItem.itemId, sItem.temper, sItem.gems);
+                  }
+                });
+              }
+            });
+          }
+        } catch (_err) {
+          return createDefaultState();
+        }
+        return base;
+      }
+
+      var state = validateAndLoadState();
+      var croppedItemsBatch = [];
+
+      function saveState() {
+        try {
+          safeWriteStorage(STORAGE_KEY, JSON.stringify(state));
+        } catch (_err) {
+          // Игнорируем
+        }
+      }
+
+      function currentPreset() {
+        return state.presets[state.activePreset] || state.presets.mix;
+      }
+
+      function currentSlotData(slotId) {
+        var pr = currentPreset();
+        if (!pr.slots[slotId]) pr.slots[slotId] = makeSlot(null, 0, null);
+        return pr.slots[slotId];
+      }
+
+      // === ГЛОБАЛЬНЫЕ ОБРАБОТЧИКИ СОБЫТИЙ ===
+      window.selectPreset = function (presetKey) {
+        if (!state.presets[presetKey]) return;
+        state.activePreset = presetKey;
+        saveState();
+        renderAll();
+        showToast('Выбран пресет: ' + state.presets[presetKey].label);
+      };
+
+      window.resetAllData = function () {
+        safeClearStorage(STORAGE_KEY);
+        state = createDefaultState();
+        croppedItemsBatch = [];
+        saveState();
+        renderAll();
+        showToast('Гардеробная сброшена до стартового комплекта');
+      };
+
+      window.selectSlot = function (slotId) {
+        if (!SLOTS.some(function (s) { return s.id === slotId; })) return;
+        state.selectedSlot = slotId;
+        saveState();
+        renderDoll();
+        renderInspector();
+      };
+
+      // Способ 1, 2 и 3 выбора снаряжения: мгновенная установка вещи на слот
+      window.equipItemOnSlot = function (slotId, itemId) {
+        var slotObj = currentSlotData(slotId);
+        var item = itemId ? findItem(itemId) : null;
+        slotObj.itemId = item ? item.id : null;
+        if (!item) {
+          slotObj.temper = 0;
+        }
+        state.selectedSlot = slotId;
+        saveState();
+        renderAll();
+        if (item) {
+          var slInfo = SLOTS.find(function (s) { return s.id === slotId; });
+          showToast(item.name + ' → ' + (slInfo ? slInfo.label : slotId));
+        }
+      };
+
+      // Способ 4: выбор из модального каталога
+      window.equipFromCatalog = function (itemId) {
+        var item = findItem(itemId);
+        if (!item) return;
+        var target = SLOTS.find(function (s) { return s.id === state.selectedSlot && s.cat === item.cat; });
+        if (!target) {
+          target = SLOTS.find(function (s) { return s.cat === item.cat; });
+        }
+        if (!target) return;
+        window.equipItemOnSlot(target.id, item.id);
+        window.closeCatalogModal();
+      };
+
+      window.setSlotTemper = function (slotId, val) {
+        var slotObj = currentSlotData(slotId);
+        slotObj.temper = Math.max(0, Math.min(15, Math.floor(Number(val) || 0)));
+        state.selectedSlot = slotId;
+        saveState();
+        renderAll();
+      };
+
+      window.changeSlotTemper = function (slotId, delta) {
+        var slotObj = currentSlotData(slotId);
+        window.setSlotTemper(slotId, (slotObj.temper || 0) + delta);
+      };
+
+      window.updateSocketGem = function (slotId, socketIndex, typeId, rarityId) {
+        var slotObj = currentSlotData(slotId);
+        var idx = Math.max(0, Math.min(2, Number(socketIndex) || 0));
+        if (!typeId) {
+          slotObj.gems[idx] = null;
+        } else {
+          var existing = slotObj.gems[idx];
+          var rar = rarityId || (existing && existing.rarity) || 'legendary';
+          if (!GEM_RARITIES[rar]) rar = 'legendary';
+          slotObj.gems[idx] = { typeId: typeId, rarity: rar };
+        }
+        state.selectedSlot = slotId;
+        saveState();
+        renderAll();
+      };
+
+      window.quickGemsAction = function (slotId, action) {
+        var slotObj = currentSlotData(slotId);
+        if (action === 'clear') {
+          slotObj.gems = [null, null, null];
+          showToast('Самоцветы слота очищены');
+        } else if (action === 'copy_all_slots') {
+          var copyTemplate = slotObj.gems.map(function (g) {
+            return g && g.typeId ? { typeId: g.typeId, rarity: g.rarity } : null;
+          });
+          SLOTS.forEach(function (sl) {
+            currentSlotData(sl.id).gems = copyTemplate.map(function (g) {
+              return g ? { typeId: g.typeId, rarity: g.rarity } : null;
+            });
+          });
+          showToast('Самоцветы скопированы на все 8 слотов');
+        } else if (GEM_RARITIES[action]) {
+          slotObj.gems = slotObj.gems.map(function (g) {
+            return g && g.typeId ? { typeId: g.typeId, rarity: action } : null;
+          });
+          showToast('Редкость камней слота: ' + GEM_RARITIES[action].name);
+        } else if (getGemType(action)) {
+          var rar = (slotObj.gems[0] && slotObj.gems[0].rarity) || 'legendary';
+          slotObj.gems = [
+            { typeId: action, rarity: rar },
+            { typeId: action, rarity: rar },
+            { typeId: action, rarity: rar }
+          ];
+          showToast('Вставлены 3 камня: ' + getGemType(action).name);
+        }
+        saveState();
+        renderAll();
+      };
+
+      // Загрузка, перетаскивание и вставка Ctrl+V пользовательских иконок
+      function imageFileToSquareDataUrl(file, callback) {
+        try {
+          if (!file || !file.type || file.type.indexOf('image/') !== 0) return;
+          var reader = new FileReader();
+          reader.onload = function (ev) {
+            var img = new Image();
+            img.onload = function () {
+              var canvas = document.createElement('canvas');
+              canvas.width = 128;
+              canvas.height = 128;
+              var ctx = canvas.getContext('2d');
+              if (ctx) {
+                var sw = img.naturalWidth || img.width;
+                var sh = img.naturalHeight || img.height;
+                var side = Math.min(sw, sh);
+                var sx = Math.max(0, Math.floor((sw - side) / 2));
+                var sy = Math.max(0, Math.floor((sh - side) / 2));
+                ctx.drawImage(img, sx, sy, side, side, 0, 0, 128, 128);
+                callback(canvas.toDataURL('image/webp', 0.86));
+              }
+            };
+            img.src = ev.target.result;
+          };
+          reader.readAsDataURL(file);
+        } catch (_err) {
+          showToast('Ошибка обработки изображения');
+        }
+      }
+
+      function assignCustomIcon(itemId, dataUrl) {
+        if (!itemId || !dataUrl || dataUrl.indexOf('data:image/') !== 0) return;
+        state.customIcons[itemId] = dataUrl;
+        saveState();
+        renderAll();
+        showToast('Иконка предмета обновлена');
+      }
+
+      window.uploadIconForSlot = function (slotId, event) {
+        var slotObj = currentSlotData(slotId);
+        var item = findItem(slotObj.itemId);
+        if (!item) {
+          showToast('Сначала наденьте предмет в этот слот');
+          return;
+        }
+        var file = event && event.target && event.target.files && event.target.files[0];
+        if (file) {
+          imageFileToSquareDataUrl(file, function (url) {
+            assignCustomIcon(item.id, url);
+          });
+        }
+      };
+
+      window.clearCustomIcon = function (itemId) {
+        if (itemId && state.customIcons[itemId]) {
+          delete state.customIcons[itemId];
+          saveState();
+          renderAll();
+          showToast('Возвращена стандартная иконка');
+        }
+      };
+
+      window.handleSlotDragOver = function (ev, slotId) {
+        ev.preventDefault();
+        var card = el('slot-card-' + slotId);
+        if (card) card.classList.add('is-drop');
+      };
+
+      window.handleSlotDragLeave = function (slotId) {
+        var card = el('slot-card-' + slotId);
+        if (card) card.classList.remove('is-drop');
+      };
+
+      window.handleSlotDrop = function (ev, slotId) {
+        ev.preventDefault();
+        window.handleSlotDragLeave(slotId);
+        var slotObj = currentSlotData(slotId);
+        var item = findItem(slotObj.itemId);
+        if (!item) {
+          showToast('Сначала выберите предмет в этом слоте');
+          return;
+        }
+        var file = ev.dataTransfer && ev.dataTransfer.files && ev.dataTransfer.files[0];
+        if (file) {
+          imageFileToSquareDataUrl(file, function (url) {
+            assignCustomIcon(item.id, url);
+          });
+        }
+      };
+
+      document.addEventListener('paste', function (ev) {
+        try {
+          var slotObj = currentSlotData(state.selectedSlot);
+          var item = findItem(slotObj.itemId);
+          if (!item) return;
+          var clipItems = ev.clipboardData && ev.clipboardData.items;
+          if (!clipItems) return;
+          for (var i = 0; i < clipItems.length; i++) {
+            if (clipItems[i].type && clipItems[i].type.indexOf('image/') === 0) {
+              var blob = clipItems[i].getAsFile();
+              if (blob) {
+                imageFileToSquareDataUrl(blob, function (url) {
+                  assignCustomIcon(item.id, url);
+                });
+                break;
+              }
+            }
+          }
+        } catch (_err) {
+          // Игнорируем
+        }
+      });
+
+      // Пакетная автонарезка иконок со скриншотов кузницы
+      window.onBatchScreenshotsUpload = function (event) {
+        try {
+          var files = event && event.target && event.target.files ? Array.prototype.slice.call(event.target.files) : [];
+          files = files
+            .filter(function (f) { return f && f.type && f.type.indexOf('image/') === 0; })
+            .sort(function (a, b) {
+              return a.name.localeCompare(b.name, undefined, { numeric: true });
+            });
+          if (!files.length) return;
+
+          croppedItemsBatch = [];
+          var done = 0;
+          var singleCardIndices = { 29: true, 34: true, 41: true, 43: true, 45: true };
+
+          files.forEach(function (file, fileIdx) {
+            var reader = new FileReader();
+            reader.onload = function (ev) {
+              var img = new Image();
+              img.onload = function () {
+                var w = img.naturalWidth || img.width || 1200;
+                var h = img.naturalHeight || img.height || 800;
+                var side = Math.max(24, Math.round(w * 0.114));
+                var sx = Math.max(0, Math.round(w * 0.088));
+                var topY = Math.max(0, Math.round(h * 0.042));
+                var botY = Math.max(0, Math.round(h * 0.515));
+                var rows = singleCardIndices[fileIdx] ? [topY] : [topY, botY];
+
+                rows.forEach(function (sy, rIdx) {
+                  var itemIdx = 0;
+                  for (var p = 0; p < fileIdx; p++) {
+                    itemIdx += singleCardIndices[p] ? 1 : 2;
+                  }
+                  itemIdx += rIdx;
+                  if (itemIdx >= ITEMS.length) return;
+
+                  var canvas = document.createElement('canvas');
+                  canvas.width = 128;
+                  canvas.height = 128;
+                  var ctx = canvas.getContext('2d');
+                  if (ctx) {
+                    ctx.drawImage(img, sx, sy, side, side, 0, 0, 128, 128);
+                    croppedItemsBatch.push({
+                      fileName: file.name,
+                      posLabel: rIdx === 0 ? 'Верхний' : 'Нижний',
+                      targetId: ITEMS[itemIdx].id,
+                      dataUrl: canvas.toDataURL('image/webp', 0.86)
+                    });
+                  }
+                });
+
+                done++;
+                if (done === files.length) renderBatchCropArea();
+              };
+              img.onerror = function () {
+                done++;
+                if (done === files.length) renderBatchCropArea();
+              };
+              img.src = ev.target.result;
+            };
+            reader.onerror = function () {
+              done++;
+              if (done === files.length) renderBatchCropArea();
+            };
+            reader.readAsDataURL(file);
+          });
+        } catch (_err) {
+          showToast('Не удалось обработать пакет скриншотов');
+        }
+      };
+
+      window.changeBatchCropTarget = function (idx, itemId) {
+        if (croppedItemsBatch[idx] && findItem(itemId)) {
+          croppedItemsBatch[idx].targetId = itemId;
+        }
+      };
+
+      window.applyAllCroppedIcons = function () {
+        var applied = 0;
+        croppedItemsBatch.forEach(function (entry) {
+          if (entry && entry.targetId && entry.dataUrl) {
+            state.customIcons[entry.targetId] = entry.dataUrl;
+            applied++;
+          }
+        });
+        saveState();
+        renderAll();
+        showToast('Применено иконок: ' + applied);
+      };
+
+      window.clearCroppedBatch = function () {
+        croppedItemsBatch = [];
+        renderBatchCropArea();
+      };
+
+      function renderBatchCropArea() {
+        var area = el('batch-crop-area');
+        var grid = el('batch-crop-grid');
+        var status = el('batch-crop-status');
+        if (!area || !grid) return;
+        if (!croppedItemsBatch.length) {
+          area.classList.add('hidden');
+          grid.innerHTML = '';
+          return;
+        }
+        area.classList.remove('hidden');
+        if (status) status.textContent = 'Нарезано иконок: ' + croppedItemsBatch.length + ' из ' + ITEMS.length;
+
+        grid.innerHTML = croppedItemsBatch.map(function (entry, idx) {
+          var opts = ITEMS.map(function (it) {
+            return '<option value="' + esc(it.id) + '"' + (it.id === entry.targetId ? ' selected' : '') + '>' + esc(it.name) + ' (Ур.' + it.level + ')</option>';
+          }).join('');
+          return '<div class="subbox" style="padding:7px;display:flex;align-items:center;gap:8px;">' +
+            '<img src="' + esc(entry.dataUrl) + '" alt="" style="width:40px;height:40px;border-radius:8px;object-fit:cover;border:1.5px solid #f59e0b;flex-shrink:0;" />' +
+            '<div style="min-width:0;flex:1;">' +
+              '<div class="truncate" style="font-size:10px;color:#94a3b8;">' + esc(entry.fileName) + ' • ' + esc(entry.posLabel) + '</div>' +
+              '<select class="lm-select" style="margin-top:3px;padding:3px 6px;font-size:11px;" onchange="changeBatchCropTarget(' + idx + ', this.value)">' + opts + '</select>' +
+            '</div>' +
+          '</div>';
+        }).join('');
+      }
+
+      // Редактирование стоимости астралита по Tier 1..15
+      window.editTierCost = function (tier, rawVal) {
+        var t = Math.max(1, Math.min(15, Math.floor(Number(tier) || 1)));
+        var val = Number(rawVal);
+        if (!isFinite(val) || val < 0) {
+          state.tierCosts[t] = DEFAULT_TIER_ASTRAL[t];
+        } else {
+          state.tierCosts[t] = Math.round(val * 1000) / 1000;
+        }
+        saveState();
+        renderAll();
+      };
+
+      window.resetTierCosts = function () {
+        state.tierCosts = DEFAULT_TIER_ASTRAL.slice();
+        saveState();
+        renderAll();
+        showToast('Цены астралита Tier 1..15 сброшены');
+      };
+
+      window.switchRightTab = function (tab) {
+        state.rightTab = tab === 'report' ? 'report' : 'stats';
+        saveState();
+        var bStats = el('tab-stats-btn');
+        var bRep = el('tab-report-btn');
+        var vStats = el('view-stats');
+        var vRep = el('view-report');
+
+        if (bStats) bStats.className = 'btn ' + (state.rightTab === 'stats' ? 'btn-sky' : 'btn-dark');
+        if (bRep) bRep.className = 'btn ' + (state.rightTab === 'report' ? 'btn-sky' : 'btn-dark');
+        if (vStats) vStats.classList.toggle('hidden', state.rightTab !== 'stats');
+        if (vRep) vRep.classList.toggle('hidden', state.rightTab !== 'report');
+      };
+
+      // Модальное окно каталога
+      window.openCatalogModal = function (cat) {
+        if (cat && CAT_NAMES[cat]) state.catalogCat = cat;
+        var modal = el('catalog-modal');
+        var search = el('catalog-search');
+        if (modal) modal.classList.remove('hidden');
+        if (search) search.value = '';
+        renderCatalogFilters();
+        renderCatalogGrid();
+      };
+
+      window.closeCatalogModal = function () {
+        var modal = el('catalog-modal');
+        if (modal) modal.classList.add('hidden');
+      };
+
+      window.setCatalogCat = function (cat) {
+        if (!CAT_NAMES[cat]) return;
+        state.catalogCat = cat;
+        renderCatalogFilters();
+        renderCatalogGrid();
+      };
+
+      function renderCatalogFilters() {
+        var box = el('catalog-filters');
+        if (!box) return;
+        box.innerHTML = Object.keys(CAT_NAMES).map(function (k) {
+          var active = state.catalogCat === k;
+          return '<button type="button" class="btn btn-sm ' + (active ? 'btn-gold' : 'btn-dark') + '" onclick="setCatalogCat(\'' + esc(k) + '\')">' + esc(CAT_NAMES[k]) + '</button>';
+        }).join('');
+      }
+
+      function renderCatalogGrid() {
+        var grid = el('catalog-grid');
+        var search = el('catalog-search');
+        if (!grid) return;
+        var q = (search && search.value ? search.value : '').trim().toLowerCase();
+
+        var list = ITEMS.filter(function (it) {
+          if (state.catalogCat !== 'all' && it.cat !== state.catalogCat) return false;
+          if (!q) return true;
+          var statsTxt = Object.keys(it.stats || {}).map(function (sk) { return STAT_LABELS[sk] || sk; }).join(' ').toLowerCase();
+          var champTxt = it.champ ? 'чемпион' : '';
+          return it.name.toLowerCase().indexOf(q) !== -1 ||
+            ('ур. ' + it.level).indexOf(q) !== -1 ||
+            String(it.level).indexOf(q) !== -1 ||
+            champTxt.indexOf(q) !== -1 ||
+            statsTxt.indexOf(q) !== -1;
+        });
+
+        if (!list.length) {
+          grid.innerHTML = '<div style="grid-column:1/-1;text-align:center;color:#94a3b8;padding:28px;">Ничего не найдено по вашему запросу</div>';
+          return;
+        }
+
+        grid.innerHTML = list.map(function (it) {
+          var statsHtml = Object.keys(it.stats || {}).map(function (sk) {
+            return '<div style="display:flex;justify-content:space-between;gap:6px;font-size:11px;">' +
+              '<span class="truncate" style="color:#94a3b8;">' + esc(STAT_LABELS[sk] || sk) + '</span>' +
+              '<strong style="color:#fde68a;flex-shrink:0;">+' + fmt(it.stats[sk]) + '%</strong>' +
+            '</div>';
+          }).join('');
+          return '<button type="button" class="catalog-card" onclick="equipFromCatalog(\'' + esc(it.id) + '\')">' +
+            '<div style="display:flex;align-items:center;gap:9px;min-width:0;">' +
+              renderItemIcon(it, 44) +
+              '<div style="min-width:0;flex:1;">' +
+                '<div class="truncate" style="font-size:13px;font-weight:800;color:#ffffff;">' + esc(it.name) + '</div>' +
+                '<div style="font-size:11px;color:#94a3b8;">Ур. ' + it.level + ' • ' + esc(CAT_NAMES[it.cat] || it.cat) + (it.champ ? ' • Чемпион' : '') + '</div>' +
+              '</div>' +
+            '</div>' +
+            '<div style="border-top:1px solid rgba(148,163,184,0.16);padding-top:6px;display:flex;flex-direction:column;gap:2px;">' + statsHtml + '</div>' +
+          '</button>';
+        }).join('');
+      }
+
+      // Расчёт итоговых статов и расхода астралита
+      function calculateSummary() {
+        var itemStats = {};
+        var gemStats = {};
+        var totalStats = {};
+        Object.keys(STAT_LABELS).forEach(function (k) {
+          itemStats[k] = 0;
+          gemStats[k] = 0;
+          totalStats[k] = 0;
+        });
+
+        var equippedCount = 0;
+        var totalAstral = 0;
+        var breakdown = [];
+
+        SLOTS.forEach(function (sl) {
+          var sData = currentSlotData(sl.id);
+          var item = findItem(sData.itemId);
+          var slotGems = [];
+
+          for (var i = 0; i < 3; i++) {
+            var g = sData.gems && sData.gems[i];
+            if (g && g.typeId) {
+              var gt = getGemType(g.typeId);
+              var rar = GEM_RARITIES[g.rarity] || GEM_RARITIES.legendary;
+              var val = getGemBonusValue(g);
+              if (gt) {
+                gemStats[gt.id] = (gemStats[gt.id] || 0) + val;
+                slotGems.push({ short: gt.short, rarityName: rar.name, value: val });
+              }
+            }
+          }
+
+          if (!item) {
+            breakdown.push({ slot: sl, item: null, tier: 0, mult: 1, astral: 0, gems: slotGems });
+            return;
+          }
+
+          equippedCount++;
+          var tier = Math.max(0, Math.min(15, Math.floor(Number(sData.temper) || 0)));
+          var mult = getTemperMultiplier(tier);
+          var astral = getTierCumulativeAstral(tier, state.tierCosts);
+          totalAstral = Math.round((totalAstral + astral) * 1000) / 1000;
+
+          Object.keys(item.stats || {}).forEach(function (sk) {
+            var baseV = Number(item.stats[sk]) || 0;
+            itemStats[sk] = (itemStats[sk] || 0) + baseV * mult;
+          });
+
+          breakdown.push({
+            slot: sl,
+            item: item,
+            tier: tier,
+            mult: mult,
+            astral: astral,
+            gems: slotGems
+          });
+        });
+
+        Object.keys(STAT_LABELS).forEach(function (k) {
+          totalStats[k] = (itemStats[k] || 0) + (gemStats[k] || 0);
+        });
+
+        var armyAtk = totalStats.army_atk || 0;
+        var armyDef = totalStats.army_def || 0;
+        var armyHp = totalStats.army_hp || 0;
+
+        var troops = [
+          { name: 'Пехота', atk: (totalStats.inf_atk || 0) + armyAtk, def: (totalStats.inf_def || 0) + armyDef, hp: (totalStats.inf_hp || 0) + armyHp, rawAtk: totalStats.inf_atk || 0, rawDef: totalStats.inf_def || 0, rawHp: totalStats.inf_hp || 0 },
+          { name: 'Стрелки', atk: (totalStats.rng_atk || 0) + armyAtk, def: (totalStats.rng_def || 0) + armyDef, hp: (totalStats.rng_hp || 0) + armyHp, rawAtk: totalStats.rng_atk || 0, rawDef: totalStats.rng_def || 0, rawHp: totalStats.rng_hp || 0 },
+          { name: 'Кавалерия', atk: (totalStats.cav_atk || 0) + armyAtk, def: (totalStats.cav_def || 0) + armyDef, hp: (totalStats.cav_hp || 0) + armyHp, rawAtk: totalStats.cav_atk || 0, rawDef: totalStats.cav_def || 0, rawHp: totalStats.cav_hp || 0 },
+          { name: 'Осадное орудие', atk: (totalStats.siege_atk || 0) + armyAtk, def: (totalStats.siege_def || 0) + armyDef, hp: (totalStats.siege_hp || 0) + armyHp, rawAtk: totalStats.siege_atk || 0, rawDef: totalStats.siege_def || 0, rawHp: totalStats.siege_hp || 0 }
+        ];
+
+        return {
+          equippedCount: equippedCount,
+          totalAstral: totalAstral,
+          totalStats: totalStats,
+          armyAtk: armyAtk,
+          armyDef: armyDef,
+          armyHp: armyHp,
+          troops: troops,
+          breakdown: breakdown
+        };
+      }
+
+      function buildPlainReport(sum) {
+        var pr = currentPreset();
+        var lines = [
+          '=== ГАРДЕРОБНАЯ LORDS MOBILE — ОТЧЁТ ===',
+          'Пресет: ' + pr.label,
+          'Надето предметов: ' + sum.equippedCount + '/8',
+          'Требуется астралита на закалку: ' + fmt(sum.totalAstral) + ' ед.',
+          'Армия: АТК +' + fmt(sum.armyAtk) + '% | ЗАЩ +' + fmt(sum.armyDef) + '% | макс. ОЗ +' + fmt(sum.armyHp) + '%',
+          '',
+          '--- Итоговые статы родов войск (с учётом Армии) ---'
+        ];
+
+        sum.troops.forEach(function (tr) {
+          lines.push(tr.name + ': АТК +' + fmt(tr.atk) + '% | ЗАЩ +' + fmt(tr.def) + '% | макс. ОЗ +' + fmt(tr.hp) + '%');
+        });
+
+        var extraKeys = ['trap_atk', 'trap_def', 'wall_def', 'research_spd', 'build_spd', 'train_spd', 'gold_prod', 'wood_prod', 'stone_prod', 'ore_prod', 'army_load', 'upkeep_red', 'travel_spd'];
+        var activeExtra = extraKeys.filter(function (k) { return (sum.totalStats[k] || 0) > 0; });
+        if (activeExtra.length) {
+          lines.push('', '--- Ловушки, стены, экономика и скорость ---');
+          activeExtra.forEach(function (k) {
+            lines.push(STAT_LABELS[k] + ': +' + fmt(sum.totalStats[k]) + '%');
+          });
+        }
+
+        lines.push('', '--- Детализация по слотам (Закалка + Астралит + Самоцветы) ---');
+        sum.breakdown.forEach(function (row) {
+          if (!row.item) {
+            lines.push(row.slot.label + ': [пусто] — Астралит: 0');
+          } else {
+            var gemsTxt = row.gems.length
+              ? row.gems.map(function (g) { return g.short + ' (' + g.rarityName + ' +' + fmt(g.value) + '%)'; }).join(', ')
+              : 'нет камней';
+            lines.push(row.slot.label + ': ' + row.item.name + ' (Ур.' + row.item.level + ', Tier ' + row.tier + ', ×' + fmt(row.mult) + ') — Астралит: ' + fmt(row.astral) + ' | Камни: ' + gemsTxt);
+          }
+        });
+
+        return lines.join('\n');
+      }
+
+      window.copyReportToClipboard = function () {
+        var text = buildPlainReport(calculateSummary());
+        try {
+          if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+            navigator.clipboard.writeText(text).then(function () {
+              showToast('Отчёт скопирован в буфер обмена');
+            }).catch(function () {
+              fallbackCopyText(text);
+            });
+          } else {
+            fallbackCopyText(text);
+          }
+        } catch (_err) {
+          fallbackCopyText(text);
+        }
+      };
+
+      function fallbackCopyText(text) {
+        try {
+          var ta = document.createElement('textarea');
+          ta.value = text;
+          ta.style.position = 'fixed';
+          ta.style.left = '-9999px';
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand('copy');
+          document.body.removeChild(ta);
+          showToast('Отчёт скопирован в буфер обмена');
+        } catch (_err) {
+          showToast('Не удалось скопировать текст');
+        }
+      }
+
+      // === ОТРИСОВКА ИНТЕРФЕЙСА ===
+      function renderPresets() {
+        var box = el('preset-tabs');
+        if (!box) return;
+        box.innerHTML = Object.keys(state.presets).map(function (pk) {
+          var pr = state.presets[pk];
+          var active = state.activePreset === pk;
+          return '<button type="button" class="btn ' + (active ? 'btn-gold' : 'btn-dark') + '" onclick="selectPreset(\'' + esc(pk) + '\')">' + esc(pr.label) + '</button>';
+        }).join('');
+        var badge = el('preset-badge');
+        if (badge) badge.textContent = currentPreset().label;
+      }
+
+      // Карточка одного слота на кукле (Способ выбора 1 — нативный <select> прямо под слотом)
+      function renderSlotCard(sl) {
+        var sData = currentSlotData(sl.id);
+        var item = findItem(sData.itemId);
+        var selected = state.selectedSlot === sl.id;
+        var slotCandidates = ITEMS.filter(function (it) { return it.cat === sl.cat; });
+
+        var selectHtml = '<option value="">— Пусто —</option>' + slotCandidates.map(function (it) {
+          return '<option value="' + esc(it.id) + '"' + (it.id === sData.itemId ? ' selected' : '') + '>' + esc(it.name) + ' (Ур.' + it.level + ')</option>';
+        }).join('');
+
+        var dots = [0, 1, 2].map(function (i) {
+          var g = sData.gems && sData.gems[i];
+          if (!g || !g.typeId) {
+            return '<span class="gem-dot" style="background:#0f172a;border-color:#475569;" title="Пустое гнездо"></span>';
+          }
+          var rar = GEM_RARITIES[g.rarity] || GEM_RARITIES.legendary;
+          return '<span class="gem-dot" style="background:' + esc(rar.color) + ';" title="' + esc(rar.name + ' +' + fmt(getGemBonusValue(g)) + '%') + '"></span>';
+        }).join('');
+
+        return '<div id="slot-card-' + esc(sl.id) + '" class="slot-card ' + (selected ? 'is-selected' : '') + '" onclick="selectSlot(\'' + esc(sl.id) + '\')" ondragover="handleSlotDragOver(event, \'' + esc(sl.id) + '\')" ondragleave="handleSlotDragLeave(\'' + esc(sl.id) + '\')" ondrop="handleSlotDrop(event, \'' + esc(sl.id) + '\')">' +
+          '<div class="slot-top-row">' +
+            '<span class="slot-label truncate">' + esc(sl.label) + '</span>' +
+            (item && sData.temper > 0
+              ? '<span class="tier-pill">Tier ' + sData.temper + '</span>'
+              : '<span style="font-size:10px;color:#64748b;">Tier 0</span>') +
+          '</div>' +
+
+          '<div class="slot-mid-row">' +
+            renderItemIcon(item, 44) +
+            '<div style="min-width:0;flex:1;">' +
+              '<div class="truncate" style="font-size:12px;font-weight:800;color:#ffffff;">' + (item ? esc(item.name) : '<span style="color:#64748b;font-weight:400;">Слот пуст</span>') + '</div>' +
+              '<div style="display:flex;align-items:center;justify-content:space-between;gap:4px;font-size:10px;color:#94a3b8;margin-top:2px;">' +
+                '<span class="truncate">' + (item ? ('Ур.' + item.level + ' • ×' + fmt(getTemperMultiplier(sData.temper))) : 'Выберите ниже') + '</span>' +
+                '<span class="gem-dots">' + dots + '</span>' +
+              '</div>' +
+            '</div>' +
+          '</div>' +
+
+          '<div onclick="event.stopPropagation()">' +
+            '<select class="lm-select" style="padding:4px 7px;font-size:11px;" aria-label="' + esc(sl.label) + '" onchange="equipItemOnSlot(\'' + esc(sl.id) + '\', this.value)">' + selectHtml + '</select>' +
+          '</div>' +
+        '</div>';
+      }
+
+      function renderDoll() {
+        var leftHtml = SLOTS.filter(function (s) { return s.region === 'left'; }).map(renderSlotCard).join('');
+        var rightHtml = SLOTS.filter(function (s) { return s.region === 'right'; }).map(renderSlotCard).join('');
+        var topSlot = SLOTS.find(function (s) { return s.region === 'top'; });
+        var botSlot = SLOTS.find(function (s) { return s.region === 'bottom'; });
+
+        var dLeft = el('doll-left');
+        var dRight = el('doll-right');
+        var dTop = el('doll-top');
+        var dBot = el('doll-bottom');
+
+        if (dLeft) dLeft.innerHTML = leftHtml;
+        if (dRight) dRight.innerHTML = rightHtml;
+        if (dTop) dTop.innerHTML = topSlot ? renderSlotCard(topSlot) : '';
+        if (dBot) dBot.innerHTML = botSlot ? renderSlotCard(botSlot) : '';
+      }
+
+      // Панель настройки выбранного слота (Способы выбора 2 и 3 + Закалка + Самоцветы)
+      function renderInspector() {
+        var sl = SLOTS.find(function (s) { return s.id === state.selectedSlot; }) || SLOTS[0];
+        var sData = currentSlotData(sl.id);
+        var item = findItem(sData.itemId);
+        var tier = Math.max(0, Math.min(15, Math.floor(Number(sData.temper) || 0)));
+        var units = getTierUnitsAccumulated(tier);
+        var mult = getTemperMultiplier(tier);
+        var slotAstral = item ? getTierCumulativeAstral(tier, state.tierCosts) : 0;
+
+        var titleEl = el('inspector-slot-name');
+        var subEl = el('inspector-slot-sub');
+        var astEl = el('inspector-slot-astral');
+        var bodyEl = el('inspector-content');
+
+        if (titleEl) titleEl.textContent = sl.label;
+        if (subEl) subEl.textContent = item ? (item.name + ' • Ур. ' + item.level + (item.champ ? ' • Снаряжение Чемпиона' : '')) : 'Выберите предмет для этого слота любым способом';
+        if (astEl) astEl.textContent = 'Астралит слота: ' + fmt(slotAstral) + ' ед.';
+        if (!bodyEl) return;
+
+        var slotItems = ITEMS.filter(function (it) { return it.cat === sl.cat; });
+
+        // Способ 2: Крупный select + кнопка открытия каталога
+        var bigSelectOpts = '<option value="">— Снять предмет (пустой слот) —</option>' + slotItems.map(function (it) {
+          return '<option value="' + esc(it.id) + '"' + (it.id === sData.itemId ? ' selected' : '') + '>' + esc(it.name) + ' (Ур. ' + it.level + ')</option>';
+        }).join('');
+
+        // Способ 3: Сетка кликабельных мини-карточек для текущего слота (1 клик)
+        var quickCardsHtml = slotItems.map(function (it) {
+          var isEq = it.id === sData.itemId;
+          return '<button type="button" class="quick-item-btn ' + (isEq ? 'is-equipped' : '') + '" onclick="equipItemOnSlot(\'' + esc(sl.id) + '\', \'' + esc(it.id) + '\')">' +
+            renderItemIcon(it, 34) +
+            '<div style="min-width:0;flex:1;">' +
+              '<div class="truncate" style="font-size:11px;font-weight:800;color:' + (isEq ? '#6ee7b7' : '#f8fafc') + ';">' + esc(it.name) + '</div>' +
+              '<div style="font-size:10px;color:#94a3b8;">Ур. ' + it.level + (isEq ? ' • Надето' : '') + '</div>' +
+            '</div>' +
+          '</button>';
+        }).join('');
+
+        // Закалка Tier 0..15
+        var quickTierBtns = [0, 9, 12, 15].map(function (qt) {
+          return '<button type="button" ' + (!item ? 'disabled' : '') + ' class="btn btn-sm ' + (tier === qt ? 'btn-gold' : 'btn-dark') + '" onclick="setSlotTemper(\'' + esc(sl.id) + '\', ' + qt + ')">+' + qt + '</button>';
+        }).join('');
+
+        var itemStatsHtml = '';
+        if (item) {
+          itemStatsHtml = '<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:6px;margin-top:9px;">' +
+            Object.keys(item.stats || {}).map(function (sk) {
+              var bVal = Number(item.stats[sk]) || 0;
+              var cVal = bVal * mult;
+              return '<div style="background:#030914;border:1px solid rgba(148,163,184,0.18);border-radius:8px;padding:5px 8px;display:flex;justify-content:space-between;gap:6px;font-size:11px;">' +
+                '<span class="truncate" style="color:#cbd5e1;">' + esc(STAT_LABELS[sk] || sk) + '</span>' +
+                '<strong style="color:#fde68a;flex-shrink:0;">+' + fmt(cVal) + '% <span style="color:#64748b;font-weight:400;">(+' + fmt(bVal) + '%)</span></strong>' +
+              '</div>';
+            }).join('') +
+          '</div>';
+        }
+
+        var customIconTools = item
+          ? '<div style="display:flex;flex-wrap:wrap;gap:5px;align-items:center;">' +
+              '<label class="btn btn-dark btn-sm" style="cursor:pointer;">📷 Своя иконка<input type="file" accept="image/*" class="hidden" onchange="uploadIconForSlot(\'' + esc(sl.id) + '\', event)" /></label>' +
+              (state.customIcons[item.id] ? '<button type="button" class="btn btn-danger btn-sm" onclick="clearCustomIcon(\'' + esc(item.id) + '\')">Сброс иконки</button>' : '') +
+            '</div>'
+          : '';
+
+        // 3 гнезда самоцветов
+        var socketsHtml = [0, 1, 2].map(function (idx) {
+          var g = sData.gems && sData.gems[idx];
+          var rar = g && GEM_RARITIES[g.rarity] ? GEM_RARITIES[g.rarity] : GEM_RARITIES.legendary;
+          var val = g && g.typeId ? getGemBonusValue(g) : 0;
+
+          var typeOpts = '<option value="">— Пустое гнездо —</option>' + GEM_TYPES.map(function (gt) {
+            return '<option value="' + esc(gt.id) + '"' + (g && g.typeId === gt.id ? ' selected' : '') + '>' + esc(gt.name) + '</option>';
+          }).join('');
+
+          var rarOpts = RARITY_KEYS.map(function (rk) {
+            var rObj = GEM_RARITIES[rk];
+            var pVal = rObj.troopAtk;
+            if (g && g.typeId) {
+              var gtObj = getGemType(g.typeId);
+              pVal = gtObj && gtObj.kind === 'army_hp' ? rObj.armyHp : (gtObj && gtObj.kind === 'army_atk' ? rObj.armyAtk : rObj.troopAtk);
+            }
+            return '<option value="' + esc(rk) + '"' + (g && g.rarity === rk ? ' selected' : '') + '>' + esc(rObj.name) + ' (+' + fmt(pVal) + '%)</option>';
+          }).join('');
+
+          return '<div class="socket-box" style="border:1.5px solid ' + (g && g.typeId ? esc(rar.border) : 'rgba(148,163,184,0.22)') + ';">' +
+            '<div style="display:flex;justify-content:space-between;align-items:center;font-size:11px;font-weight:800;">' +
+              '<span>Гнездо ' + (idx + 1) + '</span>' +
+              '<span style="color:' + (g && g.typeId ? esc(rar.color) : '#64748b') + ';">' + (g && g.typeId ? ('+' + fmt(val) + '% • ' + esc(rar.short)) : 'Пусто') + '</span>' +
+            '</div>' +
+            '<select class="lm-select" style="padding:4px 6px;font-size:11px;" onchange="updateSocketGem(\'' + esc(sl.id) + '\', ' + idx + ', this.value, null)">' + typeOpts + '</select>' +
+            '<select class="lm-select" style="padding:4px 6px;font-size:11px;" ' + (!(g && g.typeId) ? 'disabled' : '') + ' onchange="updateSocketGem(\'' + esc(sl.id) + '\', ' + idx + ', \'' + (g ? esc(g.typeId) : '') + '\', this.value)">' + rarOpts + '</select>' +
+          '</div>';
+        }).join('');
+
+        var fillGemOpts = '<option value="">Все 3 гнезда одним типом...</option>' + GEM_TYPES.map(function (gt) {
+          return '<option value="' + esc(gt.id) + '">3x ' + esc(gt.name) + '</option>';
+        }).join('');
+
+        bodyEl.innerHTML =
+          // Блок выбора предмета (Способы 2 и 3)
+          '<div class="subbox" style="margin-bottom:10px;">' +
+            '<div style="font-size:11px;font-weight:800;color:#fde68a;margin-bottom:6px;">Выбор снаряжения для слота «' + esc(sl.label) + '» (' + slotItems.length + ' шт.)</div>' +
+            '<div style="display:flex;flex-wrap:wrap;gap:7px;margin-bottom:8px;">' +
+              '<select class="lm-select" style="flex:1;min-width:210px;" onchange="equipItemOnSlot(\'' + esc(sl.id) + '\', this.value)">' + bigSelectOpts + '</select>' +
+              '<button type="button" class="btn btn-gold" onclick="openCatalogModal(\'' + esc(sl.cat) + '\')">📖 Открыть каталог (91 шт.)</button>' +
+            '</div>' +
+            '<div class="quick-items-grid">' + quickCardsHtml + '</div>' +
+          '</div>' +
+
+          // Блок закалки Tier 0..15
+          '<div class="subbox" style="margin-bottom:10px;">' +
+            '<div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px;">' +
+              '<div style="display:flex;align-items:center;gap:9px;min-width:0;">' +
+                renderItemIcon(item, 44) +
+                '<div style="min-width:0;">' +
+                  '<div style="font-size:12px;font-weight:800;color:#38bdf8;">Закалка астралитом: Tier ' + tier + ' / 15</div>' +
+                  '<div style="font-size:11px;color:#fde68a;font-weight:700;">Бонус: +(1/70)*' + units + ' • Множитель ×' + fmt(mult) + '</div>' +
+                '</div>' +
+              '</div>' +
+              '<div style="display:flex;align-items:center;gap:5px;">' +
+                '<button type="button" class="btn btn-dark btn-sm" ' + (!item || tier <= 0 ? 'disabled' : '') + ' onclick="changeSlotTemper(\'' + esc(sl.id) + '\', -1)">−</button>' +
+                '<span class="tier-pill" style="font-size:12px;padding:3px 9px;">Tier ' + tier + '</span>' +
+                '<button type="button" class="btn btn-dark btn-sm" ' + (!item || tier >= 15 ? 'disabled' : '') + ' onclick="changeSlotTemper(\'' + esc(sl.id) + '\', 1)">+</button>' +
+              '</div>' +
+            '</div>' +
+
+            '<input type="range" min="0" max="15" step="1" value="' + tier + '" ' + (!item ? 'disabled' : '') + ' style="width:100%;accent-color:#38bdf8;cursor:pointer;margin:4px 0;" oninput="setSlotTemper(\'' + esc(sl.id) + '\', this.value)" />' +
+
+            '<div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px;margin-top:4px;">' +
+              '<div style="display:flex;flex-wrap:wrap;gap:4px;">' + quickTierBtns + '</div>' +
+              customIconTools +
+            '</div>' +
+
+            itemStatsHtml +
+          '</div>' +
+
+          // Блок самоцветов
+          '<div class="subbox">' +
+            '<div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px;margin-bottom:7px;">' +
+              '<div>' +
+                '<div style="font-size:12px;font-weight:800;color:#fde68a;">Самоцветы (3 гнезда)</div>' +
+                '<div style="font-size:10px;color:#94a3b8;">Атака войск: 1/3/6/12/20% • Атака армии: 0.4/0.8/2/5/10% • ОЗ армии: 0.6/1.2/3/7.5/15%</div>' +
+              '</div>' +
+              '<div style="display:flex;flex-wrap:wrap;gap:4px;">' +
+                '<button type="button" class="btn btn-gold btn-sm" onclick="quickGemsAction(\'' + esc(sl.id) + '\', \'legendary\')">Все Золотые</button>' +
+                '<button type="button" class="btn btn-dark btn-sm" style="color:#c084fc;" onclick="quickGemsAction(\'' + esc(sl.id) + '\', \'epic\')">Все Фиол</button>' +
+                '<button type="button" class="btn btn-danger btn-sm" onclick="quickGemsAction(\'' + esc(sl.id) + '\', \'clear\')">Очистить камни</button>' +
+              '</div>' +
+            '</div>' +
+
+            '<div class="sockets-grid">' + socketsHtml + '</div>' +
+
+            '<div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px;margin-top:8px;padding-top:8px;border-top:1px solid rgba(148,163,184,0.16);">' +
+              '<select class="lm-select" style="max-width:220px;padding:4px 7px;font-size:11px;" onchange="if(this.value){quickGemsAction(\'' + esc(sl.id) + '\', this.value);this.value=\'\';}">' + fillGemOpts + '</select>' +
+              '<button type="button" class="btn btn-emerald btn-sm" onclick="quickGemsAction(\'' + esc(sl.id) + '\', \'copy_all_slots\')">Скопировать камни на все слоты</button>' +
+            '</div>' +
+          '</div>';
+      }
+
+      function renderSummaryAndReport(sum) {
+        var eqBadge = el('equipped-counter');
+        var astBadge = el('header-astral');
+        if (eqBadge) eqBadge.textContent = 'Надето: ' + sum.equippedCount + '/8';
+        if (astBadge) astBadge.textContent = 'Астралит: ' + fmt(sum.totalAstral);
+
+        // Карточки 4 родов войск
+        var troopsGrid = el('troops-summary-grid');
+        if (troopsGrid) {
+          troopsGrid.innerHTML = sum.troops.map(function (tr) {
+            return '<div class="subbox" style="padding:9px;">' +
+              '<div style="font-size:12px;font-weight:800;color:#fde68a;">' + esc(tr.name) + '</div>' +
+              '<div class="troop-metrics">' +
+                '<div class="metric-pill">' +
+                  '<div style="font-size:9px;color:#94a3b8;text-transform:uppercase;">АТК</div>' +
+                  '<div style="font-size:12px;font-weight:900;color:#fbbf24;">+' + fmt(tr.atk) + '%</div>' +
+                '</div>' +
+                '<div class="metric-pill">' +
+                  '<div style="font-size:9px;color:#94a3b8;text-transform:uppercase;">ЗАЩ</div>' +
+                  '<div style="font-size:12px;font-weight:900;color:#38bdf8;">+' + fmt(tr.def) + '%</div>' +
+                '</div>' +
+                '<div class="metric-pill">' +
+                  '<div style="font-size:9px;color:#94a3b8;text-transform:uppercase;">макс. ОЗ</div>' +
+                  '<div style="font-size:12px;font-weight:900;color:#34d399;">+' + fmt(tr.hp) + '%</div>' +
+                '</div>' +
+              '</div>' +
+            '</div>';
+          }).join('');
+        }
+
+        // Отдельные статы Армии
+        var armyBox = el('army-summary-box');
+        if (armyBox) {
+          armyBox.innerHTML =
+            '<div style="font-size:12px;font-weight:800;color:#6ee7b7;margin-bottom:6px;">Бонусы всей Армии (входят в общие статы выше)</div>' +
+            '<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;text-align:center;">' +
+              '<div class="metric-pill"><div style="font-size:10px;color:#94a3b8;">Армия: АТК</div><strong style="color:#fbbf24;">+' + fmt(sum.armyAtk) + '%</strong></div>' +
+              '<div class="metric-pill"><div style="font-size:10px;color:#94a3b8;">Армия: ЗАЩ</div><strong style="color:#38bdf8;">+' + fmt(sum.armyDef) + '%</strong></div>' +
+              '<div class="metric-pill"><div style="font-size:10px;color:#94a3b8;">Армия: макс. ОЗ</div><strong style="color:#34d399;">+' + fmt(sum.armyHp) + '%</strong></div>' +
+            '</div>';
+        }
+
+        // Ловушки, стены, экономика и скорость
+        var miscBox = el('misc-summary-box');
+        if (miscBox) {
+          var extraKeys = ['trap_atk', 'trap_def', 'wall_def', 'research_spd', 'build_spd', 'train_spd', 'gold_prod', 'wood_prod', 'stone_prod', 'ore_prod', 'army_load', 'upkeep_red', 'travel_spd'];
+          var activeExtra = extraKeys.filter(function (k) { return (sum.totalStats[k] || 0) > 0; });
+          miscBox.innerHTML =
+            '<div style="font-size:12px;font-weight:800;color:#e2e8f0;margin-bottom:5px;">Ловушки, стены, экономика и скорость</div>' +
+            (activeExtra.length
+              ? activeExtra.map(function (k) {
+                  return '<div class="stat-row"><span style="color:#cbd5e1;">' + esc(STAT_LABELS[k] || k) + '</span><strong style="color:#fde68a;">+' + fmt(sum.totalStats[k]) + '%</strong></div>';
+                }).join('')
+              : '<div style="font-size:11px;color:#64748b;">Нет активных бонусов ловушек, стен, экономики или скорости</div>');
+        }
+
+        // Отчёт
+        var totAstEl = el('report-total-astral');
+        if (totAstEl) totAstEl.textContent = fmt(sum.totalAstral) + ' ед.';
+
+        var slotsList = el('report-slots-list');
+        if (slotsList) {
+          slotsList.innerHTML = sum.breakdown.map(function (row) {
+            if (!row.item) {
+              return '<div class="subbox" style="padding:7px 10px;display:flex;justify-content:space-between;font-size:12px;color:#64748b;">' +
+                '<span>' + esc(row.slot.label) + ': пусто</span><strong>0 ед.</strong>' +
+              '</div>';
+            }
+            var gemSummary = row.gems.length
+              ? row.gems.map(function (g) { return g.short + ' (' + g.rarityName + ' +' + fmt(g.value) + '%)'; }).join(' • ')
+              : 'Без камней';
+            return '<div class="subbox" style="padding:8px 10px;display:flex;align-items:center;justify-content:space-between;gap:8px;">' +
+              '<div style="display:flex;align-items:center;gap:8px;min-width:0;">' +
+                renderItemIcon(row.item, 36) +
+                '<div style="min-width:0;">' +
+                  '<div class="truncate" style="font-size:12px;font-weight:800;color:#fde68a;">' + esc(row.slot.label) + ': ' + esc(row.item.name) + ' <span style="color:#38bdf8;">(Tier ' + row.tier + ')</span></div>' +
+                  '<div class="truncate" style="font-size:10px;color:#94a3b8;">Ур.' + row.item.level + ' • ×' + fmt(row.mult) + ' • ' + esc(gemSummary) + '</div>' +
+                '</div>' +
+              '</div>' +
+              '<div style="text-align:right;flex-shrink:0;">' +
+                '<div style="font-size:13px;font-weight:900;color:#fbbf24;">' + fmt(row.astral) + '</div>' +
+                '<div style="font-size:10px;color:#94a3b8;">астралита</div>' +
+              '</div>' +
+            '</div>';
+          }).join('');
+        }
+
+        var plainEl = el('report-plain-text');
+        if (plainEl) plainEl.textContent = buildPlainReport(sum);
+      }
+
+      function renderTierTable() {
+        var tbody = el('tier-table-body');
+        if (!tbody) return;
+        var accUnits = 0;
+        var accAstral = 0;
+        var rows = [];
+
+        for (var t = 1; t <= 15; t++) {
+          var u = TIER_UNITS[t];
+          var c = getTierSingleCost(t, state.tierCosts);
+          accUnits += u;
+          accAstral = Math.round((accAstral + c) * 1000) / 1000;
+
+          rows.push(
+            '<tr>' +
+              '<td style="font-weight:800;color:#38bdf8;white-space:nowrap;">Tier ' + t + '</td>' +
+              '<td style="white-space:nowrap;"><input type="number" min="0" step="1" value="' + esc(c) + '" aria-label="Астралит Tier ' + t + '" style="width:62px;background:#030914;color:#fde68a;border:1px solid rgba(148,163,184,0.3);border-radius:6px;padding:2px 5px;font-size:11px;font-weight:700;" onchange="editTierCost(' + t + ', this.value)" /></td>' +
+              '<td style="font-family:monospace;color:#e2e8f0;white-space:nowrap;">+(1/70)*' + u + '</td>' +
+              '<td style="font-family:monospace;color:#34d399;white-space:nowrap;">+(1/70)*' + accUnits + ' (' + fmt(accAstral) + ' ед.)</td>' +
+            '</tr>'
+          );
+        }
+        tbody.innerHTML = rows.join('');
+      }
+
+      function renderAll() {
+        try {
+          renderPresets();
+          renderDoll();
+          renderInspector();
+          var summary = calculateSummary();
+          renderSummaryAndReport(summary);
+          renderTierTable();
+          window.switchRightTab(state.rightTab);
+        } catch (_err) {
+          showToast('Ошибка обновления интерфейса');
+        }
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', renderAll);
+      } else {
+        renderAll();
+      }
+    })();
+  </script>
+</body>
+</html>
